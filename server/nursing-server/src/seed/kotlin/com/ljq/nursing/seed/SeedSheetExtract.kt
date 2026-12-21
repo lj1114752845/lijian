@@ -68,7 +68,7 @@ private fun insertExtractIfAbsent(
 		ps.setString(2, key)
 		ps.setString(3, expr)
 		ps.setString(4, name)
-		ps.setString(5, "JSONata 对文书快照求值；输出对象字段见 doc/实施与AI/AI产品知识库/01-配置规范")
+		ps.setString(5, "JSONata 对文书快照求值；输出对象字段见 docs/实施与AI/AI产品知识库/01-配置规范")
 		ps.setInt(6, sort)
 		ps.setTimestamp(7, now)
 		ps.executeUpdate()

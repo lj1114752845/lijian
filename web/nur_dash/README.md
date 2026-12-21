@@ -18,7 +18,7 @@
 - 存过调用接口：`POST /api/dash/procedures/call`（仅允许 `usp_` 前缀；`@WardCode` 由服务端校验数据范围）
 - 默认布局由平台基线 `DASH_APP/DEFAULT` 种子提供（见 [restore/README.md](../../server/nursing-server/restore/README.md)）
 - 大屏存储过程定义与返回列见 seed SQL `server/nursing-server/src/seed/resources/db/*-procedures-mysql.sql`
-- 大屏展示流程与宣教配置说明见 [16-大屏与宣教](../../doc/实施与AI/AI产品知识库/16-大屏与宣教.md)
+- 大屏展示流程与宣教配置说明见 [16-大屏与宣教](../../docs/实施与AI/AI产品知识库/16-大屏与宣教.md)
 
 ## 登录
 

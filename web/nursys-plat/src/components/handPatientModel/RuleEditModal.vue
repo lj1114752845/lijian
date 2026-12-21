@@ -190,7 +190,7 @@ async function submit(): Promise<boolean> {
                 title="匹配可用上下文"
                 :summary="handMatchContextSummary"
                 :bullets="handMatchContextBullets"
-                doc-hint="doc/实施与AI/database（lmn_visit / lmn_patient / lmn_hand_patient_model_rule）"
+                doc-hint="docs/实施与AI/database（lmn_visit / lmn_patient / lmn_hand_patient_model_rule）"
               />
             </span>
           </template>

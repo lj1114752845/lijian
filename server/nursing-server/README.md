@@ -100,16 +100,16 @@ JDK 25 加载原生库必须加 `--enable-native-access=ALL-UNNAMED`：`bootRun`
 
 ## 文档索引
 
-业务与部署正文在仓库根 `doc/`；配置基线 SQL 在本模块 `restore/`。
+业务与部署正文在仓库根 `docs/`；配置基线 SQL 在本模块 `restore/`。
 
 | 文档 | 说明 |
 |------|------|
-| [AI 产品知识库](../../doc/实施与AI/AI产品知识库/00-导航.md) | 模块流程、配置、可测剧本（导航入口） |
-| [04-评估与文书](../../doc/实施与AI/AI产品知识库/04-评估与文书.md) | 文书填写 / 归档 / 规则抽数 |
-| [13-床旁执行](../../doc/实施与AI/AI产品知识库/13-床旁执行.md) | 床旁作业边界 / 扫码步骤 / 端入口 |
-| [17-HIS-对接](../../doc/实施与AI/AI产品知识库/17-HIS-对接.md) | HIS 标准出入站与 adapter 口径 |
-| [护理出入站-Adapter 开发指南](../../doc/护理出入站-Adapter开发指南.md) | 新厂家 adapter 接入步骤 |
-| [database/](../../doc/实施与AI/database/) | 表结构浏览器（`node doc/实施与AI/database/gen-data.js` 生成数据） |
+| [AI 产品知识库](../../docs/实施与AI/AI产品知识库/00-导航.md) | 模块流程、配置、可测剧本（导航入口） |
+| [04-评估与文书](../../docs/实施与AI/AI产品知识库/04-评估与文书.md) | 文书填写 / 归档 / 规则抽数 |
+| [13-床旁执行](../../docs/实施与AI/AI产品知识库/13-床旁执行.md) | 床旁作业边界 / 扫码步骤 / 端入口 |
+| [17-HIS-对接](../../docs/实施与AI/AI产品知识库/17-HIS-对接.md) | HIS 标准出入站与 adapter 口径 |
+| [护理出入站-Adapter 开发指南](../../docs/护理出入站-Adapter开发指南.md) | 新厂家 adapter 接入步骤 |
+| [database/](../../docs/实施与AI/database/) | 表结构浏览器（`node docs/实施与AI/database/gen-data.js` 生成数据） |
 | [restore/](restore/) | 平台基线 SQL（布局 / 护理计划 / 交班 / 数据维护 / 文书 / 流程步骤） |
 | [his-api/](../his-api/) | HIS 标准出入站契约库（厂家 adapter 依赖） |
 | [his-mock-adapter/](../his-mock-adapter/) | HIS 模拟器适配器（独立工程） |

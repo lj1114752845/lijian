@@ -50,4 +50,4 @@ pwsh -NoProfile -File .\mobile\mob_nur_qc\tool\sync-sheet-embed.ps1
 | PC 质控 | [nurqctl/](../../web/nurqctl/) |
 | 移动护理 | [mobile_nursing/](../mobile_nursing/) |
 | 后端 | [server/nursing-server/](../../server/nursing-server/) |
-| 业务知识库 | [10-不良事件与质控](../../doc/实施与AI/AI产品知识库/10-不良事件与质控.md) |
+| 业务知识库 | [10-不良事件与质控](../../docs/实施与AI/AI产品知识库/10-不良事件与质控.md) |

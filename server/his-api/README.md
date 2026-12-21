@@ -14,7 +14,7 @@ Kotlin JVM 库（无 Spring）。定义护理与厂家 adapter 之间的**标准
 | `IntegrationRegistry` | 按 `direction + category + action` 校验契约、载荷与回执类型 |
 | `DeliveryAck<R>` | 出站统一应答；只有 `ACCEPTED` / `DUPLICATE` 表示 HIS 业务已确认 |
 
-业务口径与字段形状见 [17-HIS-对接.md](../../doc/实施与AI/AI产品知识库/17-HIS-对接.md)。
+业务口径与字段形状见 [17-HIS-对接.md](../../docs/实施与AI/AI产品知识库/17-HIS-对接.md)。
 
 ## 标准消息
 

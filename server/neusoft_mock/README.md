@@ -1,7 +1,7 @@
 # HIS 模拟器（neusoft_mock）
 
 HIS 模拟器：医院信息平台侧 **HTTP 模拟**（Java + Spring Boot；**不模拟 IBM MQ**）。  
-出入站契约见 [`17-HIS-对接.md`](../../doc/实施与AI/AI产品知识库/17-HIS-对接.md)；手测流程见 [`04-HIS模拟推送全流程.md`](../../doc/测试/04-HIS模拟推送全流程.md)。
+出入站契约见 [`17-HIS-对接.md`](../../docs/实施与AI/AI产品知识库/17-HIS-对接.md)；手测流程见 [`04-HIS模拟推送全流程.md`](../../docs/测试/04-HIS模拟推送全流程.md)。
 
 ## 演示数据规模（简化）
 
@@ -63,7 +63,7 @@ java -jar build/libs/neusoft-mock-0.1.0-SNAPSHOT.jar
 HIS 账本在进程工作目录下的 `./data/neusoft-mock.db`（相对启动时的 cwd，不是 jar 内部）。换机器部署不会自动带上本机已推过的病人；组织字典启动时会重新种子，演示病人模板在代码里，需在操作台再推一次才会进服务器上的库。
 
 - 操作台：http://127.0.0.1:8081/（`#bind` `#org` `#visit` `#order` `#lab` `#other` `#io`；以 `server.port` 为准）
-- 联调全流程手测：[`doc/测试/04-HIS模拟推送全流程.md`](../../doc/测试/04-HIS模拟推送全流程.md)
+- 联调全流程手测：[`docs/测试/04-HIS模拟推送全流程.md`](../../docs/测试/04-HIS模拟推送全流程.md)
 - HIS 账本：`./data/neusoft-mock.db`（SQLite）。推护理、护理回写改同一库。
 - 默认推送：`http://127.0.0.1:8080/api/integration/his/events`（护理入站，需 `X-HIS-Token`）
 - 默认推送格式：`json`（对接 `server/his-mock-adapter`）；可改 `soap` / `hl7` 仅看报文形态

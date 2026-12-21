@@ -34,7 +34,7 @@ class MetadataService(
 
 	/**
 	 * 类别下拉：仅库中已有行的 DISTINCT category（单表有数据才出现该类）。
-	 * 说明见 doc/元数据类别说明.md（相对 nursing-server）
+	 * 说明见 docs/元数据类别说明.md（相对 nursing-server）
 	 */
 	fun listCategories(): List<String> =
 		metadata.findDistinctCategories()

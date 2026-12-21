@@ -17,7 +17,7 @@
         caption: '文档与基线',
         rows: [
           ['前端菜单', 'web/nursing/src/data/menus.ts'],
-          ['元数据说明', 'doc/程序/业务/元数据类别说明.md（本手册已并入）'],
+          ['元数据说明', 'docs/程序/业务/元数据类别说明.md（本手册已并入）'],
           ['计划规则详解', '本手册「文书与计划 → 计划规则」'],
           ['元数据基线 SQL', 'server/nursing-server/restore/lmn_sys_metadata.sql'],
           ['RBAC 基线 SQL', 'server/nursing-server/restore/lmn_sys_rbac.sql'],
@@ -743,7 +743,7 @@
           '有填写记录的版本不可删。',
           '改控件类型若不再支持静态选项，会清掉选项。',
           '宿主挂载文书必须注入 externalParams（CureNo、PatientName、AgeYears 等），见工程规则 sheet-patient-params。',
-          '更细的文书设计见 doc/程序/sheet/ 下配置/实现指南。',
+          '更细的文书设计见 docs/程序/sheet/ 下配置/实现指南。',
         ],
       },
     ],

@@ -115,7 +115,7 @@ class HandPatientModelResolver(
 
 	/**
 	 * JSONata 根对象：就诊/病人快照字段（camelCase）+ category / hasDanger。
-	 * 字段口径见 doc/实施与AI/database（lmn_visit / lmn_patient）。
+	 * 字段口径见 docs/实施与AI/database（lmn_visit / lmn_patient）。
 	 */
 	fun buildEvalInput(ctx: Context): Map<String, Any?> {
 		val v = ctx.visit

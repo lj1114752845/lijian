@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController
 /**
  * 公开接口：无需登录、不校验权限码。
  * 仅返回安全展示字段；敏感配置勿挂本路径。
- * 鉴权约定见 `doc/护理公开接口.md`（相对 nursing-server）。
+ * 鉴权约定见 `docs/护理公开接口.md`（相对 nursing-server）。
  */
 @RestController
 @RequestMapping("/api/public")

@@ -54,8 +54,8 @@ pwsh -NoProfile -File .\mobile\mobile_nursing\tool\sync-sheet-embed.ps1
 
 ## 文档
 
-- 产品模块：[15-移动护理](../../doc/实施与AI/AI产品知识库/15-移动护理.md) · [13-床旁执行](../../doc/实施与AI/AI产品知识库/13-床旁执行.md) · [10-不良事件与质控](../../doc/实施与AI/AI产品知识库/10-不良事件与质控.md)
-- 后端公开 / 入站与鉴权：[server/nursing-server/README.md](../../server/nursing-server/README.md) · [AI 产品知识库](../../doc/实施与AI/AI产品知识库/00-导航.md)
+- 产品模块：[15-移动护理](../../docs/实施与AI/AI产品知识库/15-移动护理.md) · [13-床旁执行](../../docs/实施与AI/AI产品知识库/13-床旁执行.md) · [10-不良事件与质控](../../docs/实施与AI/AI产品知识库/10-不良事件与质控.md)
+- 后端公开 / 入站与鉴权：[server/nursing-server/README.md](../../server/nursing-server/README.md) · [AI 产品知识库](../../docs/实施与AI/AI产品知识库/00-导航.md)
 - 语音录入包：[mobile/packages/nursing_voice](../packages/nursing_voice/README.md)
-- 领域流程：[护理业务知识库](../../doc/实施与AI/AI产品知识库/00-导航.md)（给药、标本、输血等，见 06 / 13 / 15）
+- 领域流程：[护理业务知识库](../../docs/实施与AI/AI产品知识库/00-导航.md)（给药、标本、输血等，见 06 / 13 / 15）
 - 文书宿主规则：仓库 `.rule/20-前端.md`（「文书：病人信息必须注入」）

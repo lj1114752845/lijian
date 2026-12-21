@@ -32,7 +32,7 @@
 | [server/his-api](server/his-api/) | HIS 对接契约库（Kotlin JVM 库，无 Spring） | 定义 `IntegrationMessage`、类别 `category + action`、`HisIntegrationAdapter`、`DeliveryAck` 等护理与厂家 adapter 共用的标准出入站契约；不独立启动 | [README](server/his-api/README.md) |
 | [server/his-mock-adapter](server/his-mock-adapter/) | 厂家 adapter 插件工程（独立 Gradle，产物为 `his-lib/*.jar`） | 实现 `his-api` 契约，把 HIS 模拟器的厂家报文归一为标准消息，并把护理出站映射给厂家；最终作为瘦 jar 放进 `his-lib/`，不单独运行 | [README](server/his-mock-adapter/README.md) |
 | [server/lijian-asr](server/lijian-asr/) | 离线语音转写插件库（Kotlin JVM 库） | 基于 sherpa-onnx + SenseVoice-Small 的「音频 → 文本 → 数字归一化」能力；不含 HTTP/页面/字段抽取，供宿主（`nursing-server`）以库方式引用，模型外置（约 230MB） | [README](server/lijian-asr/README.md) |
-| [server/neusoft_mock](server/neusoft_mock/) | 可运行辅助服务（Spring Boot，默认 `:8081`） | HIS 模拟器（HTTP 模拟医院信息平台，不模拟 IBM MQ）：提供模拟推送/拉取与操作台，本地 SQLite 账本 `./data/neusoft-mock.db`，用于联调与测试；不是生产 HIS | [README](server/neusoft_mock/README.md) · [HIS 对接](doc/实施与AI/AI产品知识库/17-HIS-对接.md) |
+| [server/neusoft_mock](server/neusoft_mock/) | 可运行辅助服务（Spring Boot，默认 `:8081`） | HIS 模拟器（HTTP 模拟医院信息平台，不模拟 IBM MQ）：提供模拟推送/拉取与操作台，本地 SQLite 账本 `./data/neusoft-mock.db`，用于联调与测试；不是生产 HIS | [README](server/neusoft_mock/README.md) · [HIS 对接](docs/实施与AI/AI产品知识库/17-HIS-对接.md) |
 
 ### Web 前端（web）
 
@@ -41,7 +41,7 @@
 | [web/nursing](web/nursing/) | 可运行 Web 应用（Vue 3 + Vite + Naive UI） | 护理 PC 端（责任护士工作台）：床位卡、临床模块、任务闭环、床旁执行、输血、文书、体温单、交班、质控任务；对接 `nursing-server` `/api/**` | [README](web/nursing/README.md) |
 | [web/nurqctl](web/nurqctl/) | 可运行 Web 应用（Vue 3 + Naive UI） | 质控 PC 管理端（护士长 / 护理部）：质控首页看板、不良事件、质控检查、高危风险、质量指标等；与 `nursing` 共用后端与 JWT | [README](web/nurqctl/README.md) |
 | [web/nursys-plat](web/nursys-plat/) | 可运行 Web 应用（Vue 3 + Naive UI） | 院级系统平台：菜单/权限/角色/字典、床位卡与标签布局、体温单布局、护理计划规则与模板、文书页眉、流程配置、移动端版本等维护 | [README](web/nursys-plat/README.md) |
-| [web/nur_dash](web/nur_dash/) | 可运行 Web 应用（Vue 3 + Naive UI） | 可配置多页白板大屏：床位卡、数据列表面板、宣教/富文本等；网格布局与草稿保存在本地，发布布局到后端；调用大屏存储过程（`usp_*`） | [README](web/nur_dash/README.md) · [大屏与宣教](doc/实施与AI/AI产品知识库/16-大屏与宣教.md) |
+| [web/nur_dash](web/nur_dash/) | 可运行 Web 应用（Vue 3 + Naive UI） | 可配置多页白板大屏：床位卡、数据列表面板、宣教/富文本等；网格布局与草稿保存在本地，发布布局到后端；调用大屏存储过程（`usp_*`） | [README](web/nur_dash/README.md) · [大屏与宣教](docs/实施与AI/AI产品知识库/16-大屏与宣教.md) |
 
 ### Web 插件库（web/library）
 
@@ -75,7 +75,7 @@
 | 路径 | 说明 |
 |------|------|
 | `.rule/` | 项目硬约束与开发规范（API 前缀、禁兼容、前端构建基线、设计规范等），权威入口见 [AGENTS.md](AGENTS.md) |
-| `doc/` | 产品知识库、测试剧本、数据库字典等，见下方「文档地图」 |
+| `docs/` | 产品知识库、测试剧本、数据库字典等，见下方「文档地图」 |
 | `打包规则.md` | 打包 8 项产物（后端、mock、两 App、四个 Web 目录）到 `out_file/` 的规则 |
 | `output/` | 本地测试/调试产物目录（git 忽略） |
 
@@ -109,7 +109,7 @@ server/neusoft_mock（:8081，联调用 HIS 模拟器 + SQLite 账本）
 | 医疗文书引擎 | `web/library/sheet/core`（无 UI 引擎）；`ce-gui` / `dom-gui` / `mobile-embed` 分别为 PC 单表、DOM 多行与移动 WebView 接入；宿主接线在 `web/nursing/src/sheet/`、`web/nursys-plat/src/` |
 | 护理 PC 页面 | `web/nursing/src/views/`、`src/api/`、`src/sheet/`；菜单与权限见 `src/data/menus.ts` |
 | 质控 / 平台 / 大屏 | 各自 README + `src/data/menus.ts` + `src/views/`；大屏存过 SQL 在 `bed-layout-schema` 等 seed 文件 |
-| 业务口径与测试方法 | [AI 产品知识库](doc/实施与AI/AI产品知识库/00-导航.md)（模块流程/配置）、[doc/测试](doc/测试/README.md)（冒烟/主链/覆盖矩阵） |
+| 业务口径与测试方法 | [AI 产品知识库](docs/实施与AI/AI产品知识库/00-导航.md)（模块流程/配置）、[docs/测试](docs/测试/README.md)（冒烟/主链/覆盖矩阵） |
 | 开发约束 | [AGENTS.md](AGENTS.md) 与 `.rule/`（接口前缀、数据库变更、设计规范、代码质量等） |
 
 ## 数据库与数据初始化
@@ -230,7 +230,7 @@ surgery-schema-mysql.sql
   1. `cd server/nursing-server && .\gradlew.bat bootRun`（`:8080`）
   2. `cd server/neusoft_mock && .\gradlew.bat bootRun`（`:8081`，操作台打开模拟推送）
   3. 模拟器把 JSON 推到 `http://127.0.0.1:8080/api/integration/his/events`（需适配器 `his-mock-adapter`；本地 `bootRun` 会自动带上，服务器部署时把 adapter jar 放到 `nursing-server` 同级的 `his-lib/`）
-- 手动测试 HIS 推送流程见 [04-HIS模拟推送全流程.md](doc/测试/04-HIS模拟推送全流程.md)。
+- 手动测试 HIS 推送流程见 [04-HIS模拟推送全流程.md](docs/测试/04-HIS模拟推送全流程.md)。
 
 ### 默认账号与演示数据
 
@@ -301,11 +301,11 @@ curl.exe -L -o "$dir\tokens.txt" "$base/tokens.txt"
 
 | 主题 | 路径 |
 |------|------|
-| 文档总索引 | [AI产品知识库/00-导航.md](doc/实施与AI/AI产品知识库/00-导航.md) |
-| **AI 产品知识库**（流程 / 配置 / 可测） | [00-导航](doc/实施与AI/AI产品知识库/00-导航.md) · [床旁执行](doc/实施与AI/AI产品知识库/13-床旁执行.md) · [HIS 对接](doc/实施与AI/AI产品知识库/17-HIS-对接.md) · [测试剧本](doc/实施与AI/AI产品知识库/20-端到端与自动化测试剧本.md) |
-| 数据库与配置 | [01-配置规范.md](doc/实施与AI/AI产品知识库/01-配置规范.md) · [19-配置方案手册.md](doc/实施与AI/AI产品知识库/19-配置方案手册.md) · [库表浏览器](doc/实施与AI/database/) |
-| 测试指导与覆盖矩阵 | [测试/README.md](doc/测试/README.md) · [冒烟](doc/测试/01-冒烟清单.md) · [主链](doc/测试/02-主链剧本.md) · [矩阵](doc/测试/03-覆盖矩阵.md) |
-| HIS Adapter 开发 | [护理出入站-Adapter开发指南.md](doc/护理出入站-Adapter开发指南.md) |
+| 文档总索引 | [AI产品知识库/00-导航.md](docs/实施与AI/AI产品知识库/00-导航.md) |
+| **AI 产品知识库**（流程 / 配置 / 可测） | [00-导航](docs/实施与AI/AI产品知识库/00-导航.md) · [床旁执行](docs/实施与AI/AI产品知识库/13-床旁执行.md) · [HIS 对接](docs/实施与AI/AI产品知识库/17-HIS-对接.md) · [测试剧本](docs/实施与AI/AI产品知识库/20-端到端与自动化测试剧本.md) |
+| 数据库与配置 | [01-配置规范.md](docs/实施与AI/AI产品知识库/01-配置规范.md) · [19-配置方案手册.md](docs/实施与AI/AI产品知识库/19-配置方案手册.md) · [库表浏览器](docs/实施与AI/database/) |
+| 测试指导与覆盖矩阵 | [测试/README.md](docs/测试/README.md) · [冒烟](docs/测试/01-冒烟清单.md) · [主链](docs/测试/02-主链剧本.md) · [矩阵](docs/测试/03-覆盖矩阵.md) |
+| HIS Adapter 开发 | [护理出入站-Adapter开发指南.md](docs/护理出入站-Adapter开发指南.md) |
 | 代码审查 | [审查规则.md](审查规则.md) |
 | 打包交付 | [打包规则.md](打包规则.md) |
 | 开发规范入口 | [AGENTS.md](AGENTS.md) · `.rule/` |

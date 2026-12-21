@@ -223,7 +223,7 @@ async function submit(): Promise<boolean> {
                 title="默认文案可用上下文"
                 :summary="handDefaultContextSummary"
                 :bullets="handDefaultContextBullets"
-                doc-hint="doc/实施与AI/database（lmn_visit / lmn_patient）"
+                doc-hint="docs/实施与AI/database（lmn_visit / lmn_patient）"
               />
             </span>
           </template>

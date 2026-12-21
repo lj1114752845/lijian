@@ -40,7 +40,7 @@ pnpm test     # vitest 单测
 
 | 路径 | 内容 |
 |------|------|
-| [AI 产品知识库](../../doc/实施与AI/AI产品知识库/00-导航.md) | 模块契约（含 [护理任务](../../doc/实施与AI/AI产品知识库/05-护理计划与任务.md) / [床旁执行](../../doc/实施与AI/AI产品知识库/13-床旁执行.md) / [评估与文书](../../doc/实施与AI/AI产品知识库/04-评估与文书.md)） |
-| [08-生命体征与体温单](../../doc/实施与AI/AI产品知识库/08-生命体征与体温单.md) | 体温单业务口径与数据流（引擎见 [temp-chart](../library/temp-chart/README.md)） |
+| [AI 产品知识库](../../docs/实施与AI/AI产品知识库/00-导航.md) | 模块契约（含 [护理任务](../../docs/实施与AI/AI产品知识库/05-护理计划与任务.md) / [床旁执行](../../docs/实施与AI/AI产品知识库/13-床旁执行.md) / [评估与文书](../../docs/实施与AI/AI产品知识库/04-评估与文书.md)） |
+| [08-生命体征与体温单](../../docs/实施与AI/AI产品知识库/08-生命体征与体温单.md) | 体温单业务口径与数据流（引擎见 [temp-chart](../library/temp-chart/README.md)） |
 | [server/nursing-server/README.md](../../server/nursing-server/README.md) | 后端接口、建库与种子命令 |
 | [library/sheet/README.md](../library/sheet/README.md) | 文书引擎与宿主接入 |

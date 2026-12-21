@@ -104,7 +104,7 @@ interface HisInboundCallback {
 - 药品链：HIS 开立 → 护理审嘱（`ORDER_REVIEW_SUBMITTED`）→ HIS 开执行单 → 床旁扫码执行（对应 category + action）。
 - 检验 / 危急值、过敏、用血、标本等链按操作台对应模板造数；发药 / 退药等已下线事件由 adapter 在边界 ACK 忽略，不产生标准事件。
 - 模拟器业务失败可返回 HTTP 200 + `code=FAIL` / `ackCode=AE`；adapter 必须据此判失败，护理不能显示「已确认」。
-- 手测清单见 `doc/测试/04-HIS模拟推送全流程.md`。
+- 手测清单见 `docs/测试/04-HIS模拟推送全流程.md`。
 
 ## 17.7 验收重点
 
@@ -115,4 +115,4 @@ interface HisInboundCallback {
 5. 全仓无旧 Intent 模型、hisEcho、独立重试入口或自动重试调度；床旁/输血业务事件不落 PENDING/FAILED 态，出站审计流水允许 PENDING/FAILED/UNSUPPORTED。
 6. 关闭某一步骤的 `his_writeback` 后，仅该动作不产生出站消息并记 `LOCAL`；同流程其它已开启步骤仍按各自开关出站，独立入口也不例外。
 
-剧本见 [20](20-端到端与自动化测试剧本.md)；四端联调见 `doc/测试/`。
+剧本见 [20](20-端到端与自动化测试剧本.md)；四端联调见 `docs/测试/`。

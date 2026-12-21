@@ -12,7 +12,7 @@ withDefaults(
     summary?: string
     /** 摘要要点（不必穷举字段） */
     bullets?: string[]
-    /** 文档指引，如 doc/实施与AI/database */
+    /** 文档指引，如 docs/实施与AI/database */
     docHint?: string
   }>(),
   {

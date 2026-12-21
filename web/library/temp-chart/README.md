@@ -42,7 +42,7 @@ import '@lijian/temp-chart-gui/style.css'
 // 周数据 / 布局由宿主从 nursing-server 体温单 API 拉取后传入 props
 ```
 
-业务口径与 API：[08-生命体征与体温单](../../../doc/实施与AI/AI产品知识库/08-生命体征与体温单.md)。参考实现：`web/nursing/src/views/VitalsView.vue`、`web/nursing/src/sheet/tempChartHost.ts`。
+业务口径与 API：[08-生命体征与体温单](../../../docs/实施与AI/AI产品知识库/08-生命体征与体温单.md)。参考实现：`web/nursing/src/views/VitalsView.vue`、`web/nursing/src/sheet/tempChartHost.ts`。
 
 ### 3. 布局维护（平台）
 

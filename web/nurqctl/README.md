@@ -39,8 +39,8 @@ pnpm test
 
 | 路径 | 内容 |
 |------|------|
-| [10-不良事件与质控](../../doc/实施与AI/AI产品知识库/10-不良事件与质控.md) | 质控业务流程、状态机与配置 |
-| [11-高危风险](../../doc/实施与AI/AI产品知识库/11-高危风险.md) | 高危名单与措施 |
-| [12-质量指标](../../doc/实施与AI/AI产品知识库/12-质量指标.md) | KPI 口径与周期核算 |
+| [10-不良事件与质控](../../docs/实施与AI/AI产品知识库/10-不良事件与质控.md) | 质控业务流程、状态机与配置 |
+| [11-高危风险](../../docs/实施与AI/AI产品知识库/11-高危风险.md) | 高危名单与措施 |
+| [12-质量指标](../../docs/实施与AI/AI产品知识库/12-质量指标.md) | KPI 口径与周期核算 |
 | [web/library/data-panel/README.md](../library/data-panel/README.md) | 图表 / 表格面板库 |
 | [server/nursing-server/README.md](../../server/nursing-server/README.md) | 后端接口与建库 |

@@ -1,4 +1,4 @@
-/* 数据库设计介绍 · 由 doc/实施与AI/database/gen-data.js 根据 seed MySQL DDL 生成 */
+/* 数据库设计介绍 · 由 docs/实施与AI/database/gen-data.js 根据 seed MySQL DDL 生成 */
 /* 源：server/nursing-server/src/seed/resources/db/*-schema-mysql.sql · 共 77 张表（解析到 78） */
 (function () {
   'use strict'
@@ -50,7 +50,7 @@
       { type: 'h', text: '建表与补齐' },
       { type: 'ul', items: [
         '权威 DDL：server/nursing-server/src/seed/resources/db/*-schema-mysql.sql（含 care / bedside-work / transfusion / vital / bed-layout / his / upload / qc）',
-        '重建：gradlew createSheetTables（先删后建；仅保留超管 Admin，演示账号口令规则见 doc/实施与AI/AI产品知识库/18-附录.md）',
+        '重建：gradlew createSheetTables（先删后建；仅保留超管 Admin，演示账号口令规则见 docs/实施与AI/AI产品知识库/18-附录.md）',
         '平台基线：gradlew restorePlatBaseline（含 lmn_bedside_flow_step / lmn_blood_flow_step 流程步骤表，his_writeback 逐步骤回写）',
         '床旁流程：gradlew restoreBedsideFlowStep；输血文书：gradlew seedTransfusionSheets；文书基线：gradlew seedNhcNursingSheets（含 EVENT + AE_*）',
         '组织/病人：HIS 或手工；清空业务（含病人）：gradlew clearBusinessData；再扫组织：clearOrgPatientData',
@@ -75,7 +75,7 @@
         ['lmn_qc_', '17', 'adverse / check* / risk* / kpi*'],
       ] },
       { type: 'p', text: '类型约定：VARCHAR(n)、LONGTEXT/MEDIUMTEXT、AUTO_INCREMENT、TINYINT(0/1)、DATETIME。禁止达梦写法（IDENTITY / FROM DUAL / NVL / VARCHAR(n CHAR) / CLOB）。' },
-      { type: 'note', text: '侧栏点表名即可查看字段表。表之间的硬 FK / 软关联见「表关系」。重新生成：node doc/实施与AI/database/gen-data.js' },
+      { type: 'note', text: '侧栏点表名即可查看字段表。表之间的硬 FK / 软关联见「表关系」。重新生成：node docs/实施与AI/database/gen-data.js' },
     ],
   }
 
@@ -515,7 +515,7 @@
         f('update_by', 'VARCHAR(64)', true, null, '更新人工号'),
         f('update_name', 'VARCHAR(100)', true, null, '更新人姓名')
       ],
-      notes: ['SHEET_CATEGORY 含 RISK（评估）、EVENT（事件发生报告 AE_*）、ASSESS/RECORD/EDU 等；分类仅分组，文书可见性看 lmn_sheet.record_visible/assess_hidden（reserved1 已废弃）。', '基线：server/nursing-server/restore/lmn_sys_metadata.sql；元数据表与分类口径见 doc/实施与AI/AI产品知识库/01-配置规范.md。'],
+      notes: ['SHEET_CATEGORY 含 RISK（评估）、EVENT（事件发生报告 AE_*）、ASSESS/RECORD/EDU 等；分类仅分组，文书可见性看 lmn_sheet.record_visible/assess_hidden（reserved1 已废弃）。', '基线：server/nursing-server/restore/lmn_sys_metadata.sql；元数据表与分类口径见 docs/实施与AI/AI产品知识库/01-配置规范.md。'],
     })
 
   const lmnSysConfig = t('lmn_sys_config', {
@@ -2896,7 +2896,7 @@
         ['删用户', 'CASCADE 角色、scope、refresh'],
         ['删病区', '须无下级、无 scope、无业务软引用；否则先停用'],
       ] },
-      { type: 'note', text: '重新生成：node doc/实施与AI/database/gen-data.js' },
+      { type: 'note', text: '重新生成：node docs/实施与AI/database/gen-data.js' },
     ],
   }
 

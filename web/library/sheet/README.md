@@ -41,7 +41,7 @@ pnpm run test         # core / gui 单测
 | 多行表 / 轻量单表 | `@sheet/dom-gui` | 同上 |
 | Flutter WebView | `@sheet/mobile-embed` | [mobile-embed/README.md](mobile-embed/README.md) |
 
-字段存储模型、计分、显隐、脚本语义等开发规则见 [AGENTS.md](AGENTS.md) 与 [04-评估与文书](../../../doc/实施与AI/AI产品知识库/04-评估与文书.md)。
+字段存储模型、计分、显隐、脚本语义等开发规则见 [AGENTS.md](AGENTS.md) 与 [04-评估与文书](../../../docs/实施与AI/AI产品知识库/04-评估与文书.md)。
 
 ### 发版
 
@@ -71,7 +71,7 @@ pnpm run publish:libs
 | [mobile-embed/README.md](mobile-embed/README.md) | 移动 | **WebView 嵌入** `@sheet/mobile-embed`：`MobileSheetForm`、Flutter 桥与构建 |
 | [web/nursing/README.md](../../nursing/README.md) | 前端 | 护理 PC 宿主接入与页面结构 |
 | [web/nursys-plat/README.md](../../nursys-plat/README.md) | 前端 | 平台端文书设计 / 版式维护 |
-| [04-评估与文书](../../../doc/实施与AI/AI产品知识库/04-评估与文书.md) | 实施 / 开发 | 文书流程、模板项、脚本方言、`$Param`、EXTRACT |
-| [AI产品知识库](../../../doc/实施与AI/AI产品知识库/00-导航.md) | 实施 / AI | 模块流程与配置总览（01§5 / 04 / 19§P） |
+| [04-评估与文书](../../../docs/实施与AI/AI产品知识库/04-评估与文书.md) | 实施 / 开发 | 文书流程、模板项、脚本方言、`$Param`、EXTRACT |
+| [AI产品知识库](../../../docs/实施与AI/AI产品知识库/00-导航.md) | 实施 / AI | 模块流程与配置总览（01§5 / 04 / 19§P） |
 
 宿主组件用法可直接参考 `web/nursing/src/sheet/`、`web/nursys-plat/src/` 中的 `CeSheetForm` / `CeSheetDesigner` / `SheetTable` 接线。

@@ -423,7 +423,7 @@ async function submit(): Promise<boolean> {
                 title="规则分支可用上下文"
                 :summary="branchesContextSummary"
                 :bullets="branchesContextBullets"
-                doc-hint="doc/实施与AI/database（lmn_care_rule / lmn_visit / lmn_patient）"
+                doc-hint="docs/实施与AI/database（lmn_care_rule / lmn_visit / lmn_patient）"
               />
             </span>
           </template>
