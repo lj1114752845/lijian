@@ -1,0 +1,23 @@
+name: nursing_voice
+description: 护理移动端语音录入独立包；只负责录音、转写、核对与回传，不依赖业务模块。
+version: 0.1.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.12.0
+  flutter: '>=3.44.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  path_provider: ^2.1.6
+  record: ^7.2.0
+  tdesign_flutter: ^1.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

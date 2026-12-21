@@ -1,0 +1,7 @@
+# 复制为同目录 key.properties 后按实际填写（key.properties 已被 .gitignore 忽略，勿提交仓库）
+# 生成 keystore 示例：
+#   keytool -genkeypair -v -keystore ../../../file/your.keystore -alias youralias -keyalg RSA -keysize 2048 -validity 10000
+storePassword=CHANGE_ME
+keyPassword=CHANGE_ME
+keyAlias=youralias
+storeFile=../../../file/your.keystore

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>影像查看 · 演示PACS</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#0b0e13; color:#dfe6f0; font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif; }
+  header { padding:12px 20px; background:#151a23; border-bottom:1px solid #2a3242; display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0; color:#7fb4ff; }
+  header .meta { color:#93a4c4; font-size:12px; }
+  .note { padding:8px 20px; font-size:12px; color:#8b94a7; background:#10141c; border-bottom:1px solid #202836; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; padding:16px 20px; }
+  figure { margin:0; background:#151a23; border:1px solid #2a3242; border-radius:8px; overflow:hidden; }
+  figure img { width:100%; display:block; background:#000; aspect-ratio:1/1; object-fit:contain; }
+  figcaption { padding:8px 10px; font-size:12px; color:#9aa4b5; display:flex; justify-content:space-between; }
+  .empty { padding:48px; text-align:center; color:#8b94a7; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">影像查看</h1>
+  <span class="meta" id="meta"></span>
+</header>
+<div class="note">演示PACS · 图像为公开匿名教学影像（CC许可/出版物），仅用于链路演示，非真实患者资料。一次检查可含多张图像。</div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" hidden>该检查暂无影像</div>
+<script>
+  // 检查类型 → 多张影像清单（一次检查多张图像）
+  var SERIES = {
+    ct:   { name:'胸部CT平扫', imgs:[['ct-slice-1.png','轴位 · 层面1'],['ct-slice-2.png','轴位 · 层面2'],['ct-slice-3.png','轴位 · 层面3'],['ct-slice-4.png','轴位 · 层面4']] },
+    xray: { name:'胸部X光正位', imgs:[['xray-1.png','正位 · 图1'],['xray-2.jpg','正位 · 图2'],['xray-3.png','正位 · 图3']] }
+  };
+  var q = new URLSearchParams(location.search);
+  var type = (q.get('type')||'ct').toLowerCase();
+  var report = q.get('report')||'';
+  var s = SERIES[type]||SERIES.ct;
+  document.getElementById('title').textContent = s.name + ' · 影像查看';
+  document.getElementById('meta').textContent = '报告号 ' + report + ' · 共 ' + s.imgs.length + ' 张';
+  var grid = document.getElementById('grid');
+  if(!s.imgs.length){ document.getElementById('empty').hidden=false; }
+  s.imgs.forEach(function(it){
+    var f = document.createElement('figure');
+    var img = document.createElement('img');
+    img.src = it[0]; img.alt = it[1]; img.loading='lazy';
+    var cap = document.createElement('figcaption');
+    cap.innerHTML = '<span>'+it[1]+'</span><span>'+it[0]+'</span>';
+    f.appendChild(img); f.appendChild(cap); grid.appendChild(f);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN" data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HIS 模拟器</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="./styles.css?v=21" />
+  </head>
+  <body>
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100">
+      <div id="live-toast" class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body" id="live-toast-body"></div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+      </div>
+    </div>
+
+    <header class="app-topbar sticky-top border-bottom">
+      <div class="container-xxl py-2">
+        <div class="d-flex flex-wrap align-items-center gap-2 gap-md-3 justify-content-between">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-hospital text-info fs-4"></i>
+            <div>
+              <div class="fw-semibold lh-1">HIS 模拟器</div>
+              <div class="small text-secondary">联调工具 · 假装医院 HIS</div>
+            </div>
+          </div>
+          <div id="patient-chip" class="patient-chip flex-grow-1 flex-md-grow-0">
+            <span class="text-secondary">未选病人</span>
+            <a href="#visit" class="btn btn-sm btn-outline-info ms-2">去选人</a>
+          </div>
+          <div class="d-flex align-items-center gap-1 ms-md-2">
+            <select id="quick-op-select" class="form-select form-select-sm" style="width:auto">
+              <option value="">快捷操作…</option>
+              <option value="createTransferDeptOut">转科通知（转出）</option>
+              <option value="createTransferDeptIn">转科转入</option>
+              <option value="createTransferBed">换床</option>
+              <option value="deleteTransferDeptOut">取消转科</option>
+              <option value="createDischargedInfo">出院登记</option>
+              <option value="createNoFeeDischargedInfo">无费退院</option>
+              <option value="deleteDischargedInfo">取消出院</option>
+              <option value="createNurseTask">下发护理任务</option>
+              <option value="createRehabNotice">康复计划通知（CUSTOM）</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-outline-warning" id="btn-quick-op" disabled>执行</button>
+          </div>
+          <div class="d-flex flex-wrap gap-2 small text-secondary meta-inline">
+            <span><i class="bi bi-building"></i> <code id="cfg-hospital">-</code></span>
+            <span><i class="bi bi-diagram-3"></i> <code id="cfg-domain">-</code></span>
+            <span><i class="bi bi-filetype-json"></i> <code id="cfg-format">-</code></span>
+          </div>
+        </div>
+        <nav class="step-rail mt-2" id="mod-nav" aria-label="联调步骤">
+          <a href="#prep" data-page="prep"><em>1</em><span>准备</span></a>
+          <a href="#visit" data-page="visit"><em>2</em><span>入院选人</span></a>
+          <a href="#clinical" data-page="clinical"><em>3</em><span>床旁工作台</span></a>
+          <a href="#io" data-page="io"><em>4</em><span>收发日志</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container-xxl py-3 pb-5">
+      <!-- 1 准备 -->
+      <section class="view" data-view="prep">
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="card h-100">
+              <div class="card-header d-flex align-items-center gap-2">
+                <span class="badge text-bg-info">1a</span>
+                <strong>接通护理</strong>
+              </div>
+              <div class="card-body">
+                <p class="text-secondary small">
+                  默认本地
+                  <code>http://127.0.0.1:8080/api/integration/his/events</code>。
+                  Token 须与护理配置一致。
+                </p>
+                <div class="mb-3">
+                  <label class="form-label" for="webhook-url">护理接收地址</label>
+                  <input id="webhook-url" class="form-control" type="url" placeholder="http://127.0.0.1:8080/api/integration/his/events" />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="webhook-token">Token（X-HIS-Token）</label>
+                  <input id="webhook-token" class="form-control" type="text" autocomplete="off" placeholder="CHANGE_ME_HIS_DEV_TOKEN" />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="push-format">推送格式</label>
+                  <select id="push-format" class="form-select">
+                    <option value="json">JSON（本地联调，推荐）</option>
+                    <option value="soap">SOAP（接近 HIS 模拟器）</option>
+                    <option value="hl7">HL7 V3 XML</option>
+                  </select>
+                </div>
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="checkbox" id="header-required" />
+                  <label class="form-check-label" for="header-required">严格校验消息头（本地可关）</label>
+                </div>
+                <button type="button" class="btn btn-primary" id="btn-save">
+                  <i class="bi bi-save"></i> 保存连接
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card h-100">
+              <div class="card-header d-flex align-items-center gap-2">
+                <span class="badge text-bg-info">1b</span>
+                <strong>同步组织主数据</strong>
+              </div>
+              <div class="card-body">
+                <p class="text-secondary small">病人入院前，护理需先有科室 / 病区 / 人员。</p>
+                <div class="fire-slot mb-3" data-group="org"></div>
+                <div id="org-tables"></div>
+                <a class="btn btn-outline-info btn-sm" href="#visit">下一步：入院选人 <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 入院 -->
+      <section class="view" data-view="visit" hidden>
+        <div class="card mb-3">
+          <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge text-bg-info">2</span>
+              <strong>演示病人入院</strong>
+              <span class="text-secondary small" id="patient-count-hint"></span>
+            </div>
+            <button type="button" class="btn btn-success" id="btn-admit-all">
+              <i class="bi bi-people-fill"></i> 一键全部入院
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="row g-2 mb-3">
+              <div class="col-md-6">
+                <input id="patient-search" class="form-control" type="search" placeholder="搜索姓名 / 住院号 / 诊断…" />
+              </div>
+              <div class="col-md-4">
+                <select id="ward-filter" class="form-select">
+                  <option value="">全部病区</option>
+                </select>
+              </div>
+              <div class="col-md-2">
+                <select id="admit-filter" class="form-select">
+                  <option value="all">全部</option>
+                  <option value="out">未入院</option>
+                  <option value="in">已入院</option>
+                </select>
+              </div>
+            </div>
+            <div id="patient-catalog" class="catalog-grid"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><strong>在院列表</strong> <span class="text-secondary small">选用后开医嘱 / 用血对着此人</span></div>
+          <div class="card-body" id="visit-table"></div>
+        </div>
+        <div class="mt-3">
+          <a class="btn btn-outline-info btn-sm" href="#clinical">下一步：床旁工作台 <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </section>
+
+      <!-- 3 床旁 -->
+      <section class="view" data-view="clinical" hidden>
+        <div id="clinical-gate" class="alert alert-warning d-none" role="alert">
+          请先在「入院选人」选用一个在院病人。
+          <a href="#visit" class="alert-link">去选人</a>
+        </div>
+
+        <div id="scan-cards-panel" class="card mb-3" hidden>
+          <div class="card-header"><strong>扫码卡</strong> <span class="text-secondary small">床号 / 腕带 / 发血后血袋码；药品码在医嘱执行单行</span></div>
+          <div class="card-body" id="scan-cards"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <ul class="nav nav-tabs card-header-tabs" id="clinical-tabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="tab-order" data-bs-toggle="tab" data-bs-target="#pane-order" type="button" role="tab">医嘱</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-blood" data-bs-toggle="tab" data-bs-target="#pane-blood" type="button" role="tab">用血</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-lab" data-bs-toggle="tab" data-bs-target="#pane-lab" type="button" role="tab">检验检查</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-allergy" data-bs-toggle="tab" data-bs-target="#pane-allergy" type="button" role="tab">过敏/手术</button>
+              </li>
+            </ul>
+          </div>
+          <div class="card-body tab-content">
+            <div class="tab-pane fade show active" id="pane-order" role="tabpanel">
+              <p class="text-secondary small">真院顺序：HIS 开立 → <b>护理审嘱</b> → HIS 开执行单 → 床旁执行。<b>一键开医嘱</b>只开下方「一键包」。成组含溶媒：开立有溶媒行；<b>执行单不含溶媒</b>（非溶媒同行共用袋码）。护理只消费推送，不做溶媒判断。</p>
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <button type="button" class="btn btn-sm btn-primary" id="btn-open-orders" disabled
+                  title="仅开立下方一键包药品模板（成组会多行；不审、不开执行单）">
+                  <i class="bi bi-journal-plus"></i> 一键开医嘱
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-primary" id="btn-open-exec" disabled
+                  title="仅已审且尚无开放执行单的药品行；已有则跳过">
+                  <i class="bi bi-file-earmark-medical"></i> 一键开执行单
+                </button>
+                <label class="small text-secondary mb-0 align-self-center" for="exec-time">执行时间</label>
+                <input
+                  type="datetime-local"
+                  id="exec-time"
+                  class="form-control form-control-sm align-self-center"
+                  style="max-width: 220px"
+                />
+                <span class="small text-secondary align-self-center">不填为当前时刻</span>
+              </div>
+              <div id="order-catalog" class="catalog-grid mb-3"></div>
+              <div id="order-tables"></div>
+            </div>
+            <div class="tab-pane fade" id="pane-blood" role="tabpanel">
+              <p class="text-secondary small">真院序：开申请（推输血医嘱）→ 核准 → 配血 → 发血；发血后扫码卡出现血袋码，PDA 双核扫它。演示可点「一键闭环」。</p>
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <button type="button" class="btn btn-sm btn-outline-danger" id="btn-blood-cycle" disabled title="申请→核准→配血→发血（同申请多袋）">
+                  <i class="bi bi-droplet-half"></i> 一键用血闭环
+                </button>
+                <label class="text-secondary small align-self-center ms-2" for="blood-bag-count">
+                  血袋数
+                  <select id="blood-bag-count" class="form-select form-select-sm d-inline-block w-auto ms-1">
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                  </select>
+                </label>
+              </div>
+              <div id="blood-catalog" class="catalog-grid mb-3"></div>
+              <div id="blood-tables"></div>
+            </div>
+            <div class="tab-pane fade" id="pane-lab" role="tabpanel">
+              <p class="text-secondary small">推检验 / 检查报告或危急值给当前病人。</p>
+              <div id="lab-catalog" class="catalog-grid mb-3"></div>
+              <div id="lab-tables"></div>
+            </div>
+            <div class="tab-pane fade" id="pane-allergy" role="tabpanel">
+              <p class="text-secondary small">登记过敏原；推手术安排后护理会生成术前准备任务。</p>
+              <div id="allergy-catalog" class="catalog-grid mb-3"></div>
+              <div class="his-table-title mb-2">手术安排</div>
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <label class="small text-secondary mb-0" for="surgery-time">手术时间</label>
+                <input
+                  type="datetime-local"
+                  id="surgery-time"
+                  class="form-control form-control-sm"
+                  style="max-width: 220px"
+                />
+                <span class="small text-secondary">不填默认明天此刻</span>
+              </div>
+              <div id="surgery-catalog" class="catalog-grid mb-3"></div>
+              <div class="his-table-title mb-2 mt-3">HIS 下发任务（护理通知）</div>
+              <div class="d-flex flex-wrap gap-2 mb-2" style="max-width:640px">
+                <input id="his-task-title" class="form-control form-control-sm" style="flex:2;min-width:180px" placeholder="任务标题（默认：HIS 下发任务）">
+                <input id="his-task-content" class="form-control form-control-sm" style="flex:2;min-width:180px" placeholder="内容（可选）">
+                <button type="button" class="btn btn-sm btn-outline-primary" id="btn-his-task" disabled>推送给护理</button>
+              </div>
+              <div class="his-table-title mb-2 mt-3">康复计划通知（CUSTOM · 护理规则监听）</div>
+              <p class="text-secondary small mb-2">不落 HIS 业务表；护理侧规则收到后自动开「康复指导」措施包生成任务。</p>
+              <div class="d-flex flex-wrap gap-2 mb-2" style="max-width:640px">
+                <input id="rehab-plan-name" class="form-control form-control-sm" style="flex:2;min-width:180px" placeholder="计划名称（默认：术后康复计划）">
+                <input id="rehab-content" class="form-control form-control-sm" style="flex:2;min-width:180px" placeholder="内容（可选）">
+                <button type="button" class="btn btn-sm btn-outline-primary" id="btn-rehab-notice" disabled>推送给护理</button>
+              </div>
+              <div id="other-tables"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 IO -->
+      <section class="view" data-view="io" hidden>
+        <div class="card mb-3">
+          <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <strong>收发日志</strong>
+            <div class="btn-group btn-group-sm">
+              <button type="button" class="btn btn-outline-warning" id="btn-reset-io">清空收发</button>
+              <button type="button" class="btn btn-outline-secondary" id="btn-reset-clinical-business">清空临床业务</button>
+              <button type="button" class="btn btn-outline-danger" id="btn-reset-clinical">清空临床账</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="text-secondary small mb-3">
+              「发出去」= 本模拟器 → 护理；「写回来」= 护理审嘱 / 执行 / 危急值 / 输血回写。
+            </p>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <h6>发出去（HIS → 护理）</h6>
+                <ul id="pushes" class="list-group list-group-flush io-list"></ul>
+              </div>
+              <div class="col-md-6">
+                <h6>写回来（护理 → HIS）</h6>
+                <ul id="callbacks" class="list-group list-group-flush io-list"></ul>
+              </div>
+            </div>
+            <div class="mt-3" id="io-table"></div>
+            <div class="mt-3" id="intent-dict"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="accordion mt-3" id="out-accordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#out-collapse" id="out-toggle">
+              最近一次操作返回
+            </button>
+          </h2>
+          <div id="out-collapse" class="accordion-collapse collapse" data-bs-parent="#out-accordion">
+            <div class="accordion-body">
+              <pre id="out" class="mb-0 out-pre">还没操作。点按钮后这里显示护理回了什么。</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./vendor/qrcode.min.js"></script>
+    <script src="./app.js?v=28"></script>
+  </body>
+</html>

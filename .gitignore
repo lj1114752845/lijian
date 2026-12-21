@@ -1,0 +1,115 @@
+# ==========================================================
+# 立健护理系统（LiJian）根目录 .gitignore
+# 子项目内已有各自的 .gitignore，此处统一兜底，避免构建产物、
+# 依赖目录与临时文件被误提交（测试环境的配置/密钥按需正常提交）。
+# ==========================================================
+
+# ---------- 操作系统 ----------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ---------- 编辑器 / IDE ----------
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.history/
+*.swp
+*.swo
+*~
+.fleet/
+.workbuddy/
+
+# ---------- Node / 前端 ----------
+node_modules/
+dist/
+dist-ssr/
+.vite/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# 前端构建输出（vite outDir 自定义目录）
+web/nursing/nursing/
+web/nur_dash/nurdash/
+web/nurqctl/nurqctl/
+
+# ---------- Gradle / JVM ----------
+.gradle/
+build/
+out/
+.kotlin/
+bin/
+*.class
+*.hprof
+
+# ---------- Flutter / Dart ----------
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+**/doc/api/
+**/ios/Flutter/.last_build_id
+mobile/*/ios/Pods/
+mobile/*/ios/.symlinks/
+mobile/*/ios/Flutter/Flutter.framework
+mobile/*/ios/Flutter/Flutter.podspec
+mobile/*/ios/Flutter/ephemeral/
+mobile/*/macos/Flutter/ephemeral/
+mobile/*/android/.gradle/
+mobile/*/android/captures/
+mobile/*/android/app/debug/
+mobile/*/android/app/profile/
+mobile/*/android/app/release/
+app.*.symbols
+**/app.*.map.json
+
+# ---------- 运行期数据 / 日志 ----------
+logs/
+*.log
+/server/nursing-server/data/
+/server/nursing-server/logs/
+/server/neusoft_mock/data/
+tmp/
+
+# ---------- 打包产物 / 测试与调试产物 ----------
+# out_file 为《打包规则.md》约定的构建产物汇总目录，不入库
+out_file/
+# 自动化测试、UI 截图、抓包、Chrome profile、部署日志等本地一次性产物
+output/
+# deploy 工具目录（含本地安装包等）暂不入库
+/deploy/
+# 介绍 PPT 素材/导出目录不入库（保留本地文件）
+/介绍ppt/
+# Slidev / 演示渲染缓存
+**/.slidep/.cache/
+**/.cache/
+# Flutter 工具状态
+**/.flutter_tool_state
+
+# ---------- 本地素材 / 模型 ----------
+# file/ 下界面探索截图不入库
+/file/*.png
+# Android 签名密钥与 keystore 不入库（本地生成，配置方法见 app README）
+mobile/*/android/key.properties
+file/*.keystore
+# ASR 本地模型（SenseVoice 约 229MB），打包时从本地复制，不入库
+/server/nursing-server/model/
+/server/nursing-server/model.7z
+# Trae 分享缓存（本地临时产物）
+.trae-html-share-packages/

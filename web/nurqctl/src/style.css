@@ -1,0 +1,222 @@
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+#app {
+  position: relative;
+}
+
+:root {
+  --color-primary: #18a8e8;
+  --color-primary-hover: #3bb8ee;
+  --color-primary-pressed: #128fc9;
+  --color-page: #e4edf3;
+  --color-page-glow: rgba(24, 168, 232, 0.12);
+  --color-surface: #ffffff;
+  --color-header: #ffffff;
+  --color-footer: #ffffff;
+  --color-border: #d5e3ec;
+  --color-text: #2f3b45;
+  --color-text-secondary: #5d6b76;
+  --color-text-muted: #8a99a6;
+  --sider-from: #1bb8ee;
+  --sider-to: #1299d4;
+  --sider-text: #ffffff;
+  --brand: #18a8e8;
+  --brand-strong: #128fc9;
+  --color-success: #18a058;
+  --color-warning: #f0a020;
+  --color-error: #d03050;
+  --color-info: #2080f0;
+  --color-success-text: #237804;
+  --color-warning-text: #b45309;
+  --color-info-text: #1971c2;
+  --color-on-primary: #ffffff;
+  --color-success-rgb: 24, 160, 88;
+  --color-warning-rgb: 240, 160, 32;
+  --color-info-rgb: 32, 128, 240;
+  /* Chrome 108：供 rgba(var(--*-rgb), a)；皮肤切换时由 theme.ts 覆盖 */
+  --color-primary-rgb: 24, 168, 232;
+  --color-primary-pressed-rgb: 18, 143, 201;
+  --color-page-rgb: 228, 237, 243;
+  --color-surface-rgb: 255, 255, 255;
+  --color-border-rgb: 213, 227, 236;
+  --color-text-rgb: 47, 59, 69;
+  --color-text-secondary-rgb: 93, 107, 118;
+  --color-text-muted-rgb: 138, 153, 166;
+  --brand-rgb: 24, 168, 232;
+  --sider-text-rgb: 255, 255, 255;
+  --age-color-rgb: 208, 137, 32;
+  --color-error-rgb: 208, 48, 80;
+  --hex-d03050-rgb: 208, 48, 80;
+  --hex-f59e0b-rgb: 245, 158, 11;
+
+  --card-female-from: #ffcfc4;
+  --card-female-to: #f09a8c;
+  --card-female-border: #e8897c;
+  --card-male-from: #b7e3f2;
+  --card-male-to: #7ec8de;
+  --card-male-border: #5eb4d0;
+  --name-female: #e23d62;
+  --name-male: #0e8fa3;
+  --card-hover-bg: #ffffff;
+  --card-action-bg: #eef4f8;
+  --card-shadow: rgba(24, 39, 75, 0.12);
+  --age-color: #d08920;
+  --gender-icon: #2a9fd4;
+  --header-h: 56px;
+  --footer-h: 52px;
+  --header-pad: 0 16px;
+  --header-gap: 10px;
+  --content-pad: 16px 18px;
+  --card-ratio: 5 / 3;
+  --card-pad: 12px 14px 10px;
+  --card-radius: 10px;
+  --bed-no: 28px;
+  --name-size: 22px;
+  --meta-size: 14px;
+  --diag-size: 17px;
+  --action-icon: 34px;
+  --logo-mark: 30px;
+  --logo-size: 15px;
+  --search-w: 340px;
+  --filter-w: 112px;
+  --hover-lift: -3px;
+  --user-pad: 14px 14px 10px;
+  --board-col-gap: 16px;
+  --board-row-gap: 16px;
+}
+
+:root[data-density='hd'] {
+  --header-h: 48px;
+  --footer-h: 44px;
+  --header-pad: 0 10px;
+  --header-gap: 8px;
+  --content-pad: 8px 10px;
+  --card-ratio: 5 / 3;
+  --card-pad: 10px 12px 8px;
+  --card-radius: 8px;
+  --bed-no: 24px;
+  --name-size: 20px;
+  --meta-size: 13px;
+  --diag-size: 15px;
+  --action-icon: 28px;
+  --logo-mark: 26px;
+  --logo-size: 13px;
+  --search-w: min(260px, 28vw);
+  --filter-w: 92px;
+  --hover-lift: -2px;
+  --user-pad: 10px 10px 8px;
+  --board-col-gap: 10px;
+  --board-row-gap: 10px;
+}
+
+:root[data-density='qhd'] {
+  --header-h: 64px;
+  --footer-h: 56px;
+  --header-pad: 0 20px;
+  --header-gap: 12px;
+  --content-pad: 20px 22px;
+  --card-ratio: 5 / 3;
+  --card-pad: 14px 16px 12px;
+  --card-radius: 12px;
+  --bed-no: 30px;
+  --name-size: 24px;
+  --meta-size: 15px;
+  --diag-size: 18px;
+  --action-icon: 38px;
+  --logo-mark: 34px;
+  --logo-size: 16px;
+  --search-w: 420px;
+  --filter-w: 128px;
+  --hover-lift: -4px;
+  --user-pad: 20px 16px 16px;
+  --board-col-gap: 18px;
+  --board-row-gap: 18px;
+}
+
+body {
+  color: var(--color-text, #2f3b45);
+  background: var(--color-page, #e4edf3);
+}
+
+#app {
+  font-family: v-sans, system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* 维护类页面：占满主区；表格用 flex-height 在表体内滚动 */
+.page-fill.n-card,
+.page-fill {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.page-fill > .n-card-header {
+  flex-shrink: 0;
+}
+
+.page-fill > .n-card__content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 表格宿主：吃满卡片内容剩余高度，配合 NDataTable flex-height
+   height:0 + flex:1 避免子项高度塌成 0；min-height 兜底保证能看见表 */
+.page-fill .table-host {
+  flex: 1 1 auto;
+  min-height: 240px;
+  height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-fill .table-host > .n-data-table {
+  flex: 1;
+  height: 100%;
+}
+
+/* 路由页根节点：吃满主内容区高度 */
+.route-view {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-scroll--flow .route-view {
+  flex: none;
+  min-height: auto;
+  height: auto;
+  display: block;
+}
+
+/* 维护端编辑弹窗：限高，内容超出可滚动，避免顶出屏幕 */
+.n-dialog .n-dialog__content {
+  max-height: min(70vh, 720px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* 加载指示器（NurseLoading 滴注动画）：内容为空时容器高度塌陷会裁切动画，
+   统一保证最小可见空间；已有高度布局（flex 撑满等）不受影响。
+   双类选择器压过 .route-view / .main-scroll--flow .route-view 的 min-height:0。
+   .nurse-loading-inline 豁免：包裹行内控件的小遮罩（如腕带页下拉框），自身高度足够 */
+.n-spin-container.n-spin-container:not(.nurse-loading-inline) {
+  min-height: 140px;
+}

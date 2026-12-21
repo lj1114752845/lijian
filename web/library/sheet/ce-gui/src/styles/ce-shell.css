@@ -1,0 +1,147 @@
+/*
+ * ce-gui 壳层约定：
+ * - 默认按纸张/内容占位，画布区背景透明（桌面底、滚动由宿主负责）
+ * - 需要占满宿主视口时（如 Designer 三栏）加 .sheet-ce-shell--fill
+ * - 侧栏/边框跟随宿主皮肤 token（--color-surface 等）；无宿主时回退浅色
+ */
+
+.sheet-ce-shell {
+  /* Designer 侧栏/状态条等 chrome；不画「桌面」灰底（桌面由宿主 --color-page） */
+  --sheet-ce-side-bg: var(--color-surface, #fafafa);
+  --sheet-ce-border: var(--color-border, #e5e7eb);
+  --sheet-ce-muted: var(--color-text-muted, #6b7280);
+  /* Chrome 108：宿主若提供 --color-page-rgb 则更准；否则回退海蓝色页底 */
+  --sheet-ce-loading-mask: rgba(var(--color-page-rgb, 228, 237, 243), 0.55);
+
+  position: relative;
+  /* 随纸张内容占位；禁止 max-width:100% 把 canvas 压窄（会糊）——横向溢出由宿主滚动 */
+  width: max-content;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.sheet-ce-shell--fill {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.sheet-ce-shell__body {
+  display: flex;
+  gap: 0;
+}
+
+.sheet-ce-shell--fill .sheet-ce-shell__body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sheet-ce-shell__editor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* 透明：分页间距透过后看到的是宿主背景 */
+  background: transparent;
+}
+
+.sheet-ce-shell--fill .sheet-ce-shell__editor {
+  flex: 1;
+  min-height: 280px;
+  overflow: hidden;
+}
+
+.sheet-ce-shell--fill .sheet-ce-shell__scroll {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+}
+
+/* fill + 内层滚动：纸张随内容占位并水平居中，勿压窄（canvas CSS 缩放会糊） */
+.sheet-ce-shell--fill .sheet-ce-shell__scroll .n-scrollbar-content {
+  min-width: max-content;
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.sheet-ce-shell__paper {
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: none;
+  margin: 16px 0 24px;
+  box-sizing: border-box;
+}
+
+.sheet-ce-shell__editor-host {
+  width: max-content;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;
+  background: transparent;
+}
+
+/* 禁止外层/全局样式把 CE canvas 拉宽或压窄（CSS 缩放 ≠ CE 内部分辨率 → 发糊） */
+.sheet-ce-shell__editor-host canvas {
+  max-width: none !important;
+}
+
+.sheet-ce-shell__side {
+  flex-shrink: 0;
+  border-left: 1px solid var(--sheet-ce-border);
+  overflow: hidden;
+  background: var(--sheet-ce-side-bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* 左侧字段栏：右边框分隔，不要左边框 */
+.sheet-ce-shell__side--rail {
+  border-left: none;
+  border-right: 1px solid var(--sheet-ce-border);
+}
+
+.sheet-ce-shell__side-scroll {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+}
+
+.sheet-ce-shell__toolbar {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--sheet-ce-border);
+}
+
+.sheet-ce-shell__status {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--sheet-ce-muted);
+  padding: 4px 8px;
+  border-top: 1px solid var(--sheet-ce-border);
+}
+
+.sheet-ce-shell__loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sheet-ce-loading-mask);
+  z-index: 2;
+}
+
+/*
+ * CE 画布默认 inline cursor:text（富文稿选区习性）。
+ * 填写 form 态正文不可编，全局 I 型光标易误解为「整页可选字」；改为默认箭头。
+ */
+.sheet-ce-shell--form .sheet-ce-shell__editor-host canvas {
+  cursor: default !important;
+}

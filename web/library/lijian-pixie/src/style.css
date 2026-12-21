@@ -1,0 +1,348 @@
+/* lijian-pixie 挂件样式（whale- 前缀，避免污染宿主） */
+.whale-root {
+  /* 档位 1 = 75px，×1.2/档；默认档 6 ≈ 186.62px。气泡下限档 5 ≈ 155.52px */
+  --base: 186.62px;
+  --bubble-min: 155.52px;
+  --bubble-base: max(var(--base), var(--bubble-min));
+  --u: calc(var(--bubble-base) / 1026);
+  position: fixed;
+  width: var(--base);
+  height: var(--base);
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  pointer-events: none;
+  overflow: visible;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transition: left 0.16s ease, top 0.16s ease, transform 0.3s ease;
+  font-family: "Nunito", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.whale-root.is-hidden {
+  display: none !important;
+}
+
+.whale-root.is-left {
+  transform: scaleX(-1);
+}
+
+.whale-root.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.whale-body {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.whale-root.is-pressed .whale-body {
+  transform: scaleY(0.88) scaleX(1.05);
+  transition-duration: 0.08s;
+}
+
+.whale-root.is-dragging .whale-body {
+  pointer-events: auto;
+  cursor: grabbing;
+}
+
+.whale-img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 59.45%;
+  height: 59.45%;
+  display: block;
+  pointer-events: auto;
+  cursor: grab;
+  -webkit-user-drag: none;
+  user-select: none;
+  object-fit: contain;
+  object-position: right bottom;
+}
+
+.whale-root.is-dragging .whale-img {
+  cursor: grabbing;
+}
+
+.whale-pop {
+  /* 相对角色侧对齐；角色小于档 5 时气泡仍用 --bubble-min */
+  position: absolute;
+  right: 0;
+  left: auto;
+  top: 0;
+  width: var(--bubble-base);
+  aspect-ratio: 1026 / 700;
+  pointer-events: none;
+  z-index: 1;
+  background: transparent !important;
+}
+
+.whale-shapewrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.whale-pop svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: transparent !important;
+}
+
+.whale-pop svg * {
+  pointer-events: none;
+  cursor: pointer;
+}
+
+.whale-pop.is-open svg * {
+  pointer-events: visiblePainted;
+}
+
+.whale-pop .bshape,
+.whale-pop .b1,
+.whale-pop .b2 {
+  opacity: 0;
+  transform: scale(0.7);
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.whale-pop.is-open .b2 {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+.whale-pop.is-open .b1 {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.13s;
+}
+.whale-pop.is-open .bshape {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.26s;
+}
+.whale-pop:not(.is-open) .bshape {
+  transition-delay: 0.1s;
+}
+.whale-pop:not(.is-open) .b1 {
+  transition-delay: 0.2s;
+}
+.whale-pop:not(.is-open) .b2 {
+  transition-delay: 0.3s;
+}
+
+.whale-text {
+  position: absolute;
+  left: 44.25%;
+  top: 36%;
+  width: 66%;
+  height: 64%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #536ba9;
+  line-height: 1.15;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s ease, transform 0.3s ease;
+}
+
+.whale-pop.is-open .whale-text {
+  opacity: 1;
+  transition: opacity 0.16s ease 0.36s, transform 0.3s ease;
+}
+
+.whale-root.is-left .whale-text {
+  transform: translate(-50%, -50%) scaleX(-1);
+}
+
+.whale-label {
+  flex: 0 0 auto;
+  margin: calc(var(--u) * 2) 0;
+  font-size: calc(var(--u) * 66);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.whale-amount {
+  flex: 0 0 auto;
+  font-size: calc(var(--u) * 128);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.whale-period {
+  flex: 0 0 auto;
+  font-size: calc(var(--u) * 72);
+  font-weight: 700;
+  line-height: 1.25;
+  max-width: 100%;
+  padding: 0 4%;
+  word-break: break-word;
+}
+
+/* 保留类名以免旧样式残留；库不再输出 .whale-hint 节点 */
+.whale-hint {
+  display: none !important;
+}
+
+.whale-menu-btn {
+  /* 贴角色图（右下 59.45%）外上角，随 --base 缩放 */
+  --btn: max(14px, calc(var(--base) * 0.11));
+  position: absolute;
+  top: 40.55%;
+  right: 0;
+  width: var(--btn);
+  height: var(--btn);
+  border: none;
+  border-radius: calc(var(--btn) * 0.22);
+  background: rgba(32, 49, 112, 0.85);
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--btn) * 0.12);
+  padding: 0;
+  z-index: 2;
+  opacity: 0;
+  transform: translate(40%, -40%);
+  transition: opacity 0.15s ease;
+}
+
+.whale-root.is-left .whale-menu-btn {
+  /* 抵消根节点镜像，保持汉堡条正向 */
+  transform: scaleX(-1) translate(40%, -40%);
+}
+
+.whale-menu-btn span {
+  display: block;
+  width: 55%;
+  height: max(1.5px, calc(var(--btn) * 0.08));
+  background: #fff;
+  border-radius: 1px;
+}
+
+.whale-menu-btn.is-visible,
+.whale-root:hover .whale-menu-btn:not(.is-hidden) {
+  opacity: 1;
+}
+
+.whale-menu-btn.is-hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.whale-menu-btn:hover {
+  background: #203170;
+}
+
+.whale-menu {
+  position: fixed;
+  z-index: 60;
+  min-width: 196px;
+  max-width: min(340px, calc(100vw - 24px));
+  padding: 10px 12px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(32, 49, 112, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  color: #203170;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.96) translateY(10px);
+  transform-origin: top right;
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.34, 1.3, 0.64, 1);
+  font-family: "Nunito", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.whale-menu.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1) translateY(0);
+}
+
+.whale-menu h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.whale-menu .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 5px 0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.whale-menu .row label {
+  width: 36px;
+  flex: 0 0 auto;
+}
+
+.whale-menu .scale-val,
+.whale-menu .volume-val {
+  width: 18px;
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.whale-menu .row input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: #203170;
+}
+
+.whale-menu .toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 4px;
+  font-size: 12px;
+}
+
+.whale-menu .toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: #203170;
+}
+
+.whale-menu .menu-foot {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(32, 49, 112, 0.25);
+  font-size: 9px;
+  opacity: 0.5;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .whale-menu-btn {
+    opacity: 1;
+  }
+}

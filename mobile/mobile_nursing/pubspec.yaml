@@ -1,0 +1,61 @@
+name: mobile_nursing
+description: "移动护理"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^2.6.1
+  dio: ^5.11.1
+  go_router: ^17.5.0
+  shared_preferences: ^2.5.5
+  flutter_secure_storage: ^11.1.1
+  pointycastle: ^4.0.0
+  intl: ^0.20.2
+  asn1lib: ^1.6.5
+  tdesign_flutter: ^1.0.0
+  easy_refresh: ^3.4.0
+  webview_flutter: ^4.13.0
+  webview_flutter_android: ^4.10.0
+  file_picker: ^13.1.0
+  image_picker: ^1.1.2
+  flutter_image_compress: ^2.5.1
+  path: ^1.9.1
+  path_provider: ^2.1.6
+  mobile_scanner: ^7.0.0
+  package_info_plus: ^10.2.2
+  open_filex: ^5.0.0
+  flutter_svg: ^2.3.2
+  audioplayers: ^6.5.1
+  nursing_voice:
+    path: ../packages/nursing_voice
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/sheet_embed/
+    - assets/sheet_embed/assets/
+    - assets/brand/
+    - assets/icons/health/
+    - assets/sounds/notice.wav
+
+# 本地补丁（flutter_image_compress_common 1.1.1）：
+# 该版本仍保留旧式 `apply plugin: 'kotlin-android'`，Flutter 靠文本扫描判定插件用了 KGP，
+# 会报“Future versions of Flutter will fail to build”。补丁只把语句改成 pluginManager.apply，
+# 运行时行为不变。上游去掉旧语句后即可删除本节。
+dependency_overrides:
+  flutter_image_compress_common:
+    path: ../third_party/flutter_image_compress_common
+

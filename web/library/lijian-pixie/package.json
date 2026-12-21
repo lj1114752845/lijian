@@ -1,0 +1,33 @@
+{
+  "name": "@lijian/pixie",
+  "version": "0.1.9",
+  "description": "立健 Pixie 挂件：宿主可控气泡文案与点击事件的可嵌入桌面挂件（通知音由宿主播放）",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/pixie.css"
+  },
+  "publishConfig": {
+    "registry": "https://packages.aliyun.com/63e900b2d9e63053c8f9d77a/npm/npm-registry/"
+  },
+  "scripts": {
+    "dev": "vite --config vite.demo.config.ts",
+    "build": "tsc -p tsconfig.build.json && vite build",
+    "prepublishOnly": "npm run build",
+    "publish:lib": "npm publish --no-git-checks",
+    "preview": "vite preview --config vite.demo.config.ts"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vite": "^6.3.5",
+    "vite-plugin-dts": "^4.5.4"
+  }
+}

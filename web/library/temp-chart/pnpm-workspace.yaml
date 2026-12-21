@@ -1,0 +1,8 @@
+linkWorkspacePackages: true
+packages:
+  - 'temp-chart-core'
+  - 'temp-chart-gui'
+  - 'temp-chart-demo'
+allowBuilds:
+  canvas: true
+  esbuild: true

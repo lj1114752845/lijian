@@ -1,0 +1,16 @@
+target/
+build/
+data/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store

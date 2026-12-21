@@ -1,0 +1,47 @@
+{
+  "name": "@lijian/data-panel",
+  "version": "0.1.3",
+  "description": "通用数据面板：图表 + 表格（存过拉数 → parse → 展示）；宿主注入存过/API",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/data-panel.css"
+  },
+  "publishConfig": {
+    "registry": "https://packages.aliyun.com/63e900b2d9e63053c8f9d77a/npm/npm-registry/"
+  },
+  "scripts": {
+    "build": "vite build",
+    "prepare": "vite build",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "prepublishOnly": "pnpm run build",
+    "publish:lib": "pnpm publish --no-git-checks"
+  },
+  "peerDependencies": {
+    "echarts": "^5.0.0 || ^6.0.0",
+    "jsonata": "^2.0.0",
+    "naive-ui": "^2.40.0",
+    "vue": "^3.5.0",
+    "vue-echarts": "^7.0.0 || ^8.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.8",
+    "echarts": "^6.1.0",
+    "jsonata": "2.0.6",
+    "naive-ui": "^2.45.3",
+    "typescript": "~5.9.0",
+    "vite": "^8.3.0",
+    "vite-plugin-dts": "^5.1.0",
+    "vue": "^3.5.42",
+    "vue-echarts": "^8.3.2",
+    "vue-tsc": "^2.2.0"
+  }
+}

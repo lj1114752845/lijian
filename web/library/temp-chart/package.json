@@ -1,0 +1,15 @@
+{
+  "name": "temp-chart",
+  "private": true,
+  "scripts": {
+    "build": "pnpm --filter @lijian/temp-chart-core build && pnpm --filter @lijian/temp-chart-gui build",
+    "test": "pnpm --filter @lijian/temp-chart-core test",
+    "dev": "pnpm --filter @lijian/temp-chart-demo dev",
+    "dev:compare": "pwsh -NoProfile -ExecutionPolicy Bypass -File ./dev-compare.ps1",
+    "typecheck": "pnpm -r typecheck",
+    "publish:libs": "pnpm run build && pnpm --filter @lijian/temp-chart-core publish --no-git-checks && pnpm --filter @lijian/temp-chart-gui publish --no-git-checks"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["canvas", "esbuild"]
+  }
+}

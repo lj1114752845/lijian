@@ -1,0 +1,71 @@
+.record-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--color-surface);
+}
+
+.toolbar {
+  flex: none;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.record-spin {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+}
+
+.record-spin :deep(.n-spin-container),
+.record-spin :deep(.n-spin-content) {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.table-host {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  box-sizing: border-box;
+  background: var(--color-surface);
+  border: none;
+  border-radius: 0;
+  padding: 8px 14px 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.body > .n-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.table-host :deep(.sheet-table) {
+  flex: 1;
+  min-height: 0;
+}
+
+.row-ops {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}

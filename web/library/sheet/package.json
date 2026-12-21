@@ -1,0 +1,15 @@
+{
+  "name": "sheet",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @sheet/ce-demo dev",
+    "demo": "pnpm --filter @sheet/ce-demo dev",
+    "build": "pnpm -r --filter=!@sheet/ce-demo --filter=!@sheet/mobile-embed run build",
+    "test": "pnpm -r --filter=!@sheet/ce-demo --filter=!@sheet/mobile-embed run test",
+    "typecheck": "pnpm -r --filter=!@sheet/ce-demo --filter=!@sheet/mobile-embed run typecheck",
+    "publish:libs": "pnpm run build && pnpm --filter @sheet/core publish --no-git-checks && pnpm --filter @sheet/ce-gui publish --no-git-checks && pnpm --filter @sheet/dom-gui publish --no-git-checks"
+  },
+  "devDependencies": {
+    "jsdom": "^30.1.1"
+  }
+}

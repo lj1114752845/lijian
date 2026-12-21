@@ -1,0 +1,261 @@
+.hero {
+  width: min(620px, 54vw);
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.caption {
+  font-size: 13px;
+  font-weight: 700;
+  font-family: v-sans, system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.box {
+  fill: #fff;
+  stroke: #c5d8e4;
+  stroke-width: 1.6;
+}
+
+.tick {
+  fill: none;
+  stroke: #12b886;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+}
+
+.label {
+  fill: #c5d6e2;
+}
+
+.badge {
+  opacity: 0;
+}
+
+.badge.ok {
+  fill: #d3f5e6;
+}
+
+.badge.warn {
+  fill: #fdecc8;
+}
+
+.pipeline-fill {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.score-ring {
+  stroke-dasharray: 364;
+  stroke-dashoffset: 364;
+}
+
+.score-num {
+  font-size: 34px;
+  font-weight: 800;
+  font-family: v-sans, system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.score-unit {
+  font-size: 12px;
+  font-weight: 600;
+  font-family: v-sans, system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.bar-fill {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transform: scaleY(0);
+}
+
+.pdca-label {
+  font-size: 12px;
+  font-weight: 800;
+  font-family: v-sans, system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.item.i1 .tick {
+  animation: tick 10s ease-in-out infinite;
+}
+.item.i1 .badge {
+  animation: badge 10s ease-in-out infinite;
+}
+.item.i2 .tick {
+  animation: tick 10s ease-in-out infinite 0.7s;
+}
+.item.i2 .badge {
+  animation: badge 10s ease-in-out infinite 0.7s;
+}
+.item.i3 .tick {
+  animation: tick 10s ease-in-out infinite 1.4s;
+}
+.item.i3 .badge {
+  animation: badge 10s ease-in-out infinite 1.4s;
+}
+.item.i4 .tick {
+  animation: tick 10s ease-in-out infinite 2.1s;
+}
+.item.i4 .badge {
+  animation: badge 10s ease-in-out infinite 2.1s;
+}
+
+.pipeline-fill {
+  animation: pipeline 10s ease-in-out infinite 2.8s;
+}
+
+.score-ring {
+  animation: ring 10s ease-in-out infinite 1.2s;
+}
+
+.score-card {
+  animation: floaty 6.5s ease-in-out infinite;
+}
+
+.bars-card {
+  animation: floaty 7s ease-in-out infinite 0.4s;
+}
+
+.bar.b1 .bar-fill {
+  animation: barUp 10s ease-in-out infinite 3.2s;
+}
+.bar.b2 .bar-fill {
+  animation: barUp 10s ease-in-out infinite 3.5s;
+}
+.bar.b3 .bar-fill {
+  animation: barUp 10s ease-in-out infinite 3.8s;
+}
+.bar.b4 .bar-fill {
+  animation: barUp 10s ease-in-out infinite 4.1s;
+}
+
+.pdca-spin {
+  transform-origin: 348px 248px;
+  animation: spin 12s linear infinite;
+}
+
+.pdca {
+  animation: floaty 6.2s ease-in-out infinite 0.2s;
+}
+
+@keyframes tick {
+  0%,
+  6% {
+    stroke-dashoffset: 28;
+  }
+  14%,
+  78% {
+    stroke-dashoffset: 0;
+  }
+  88%,
+  100% {
+    stroke-dashoffset: 28;
+  }
+}
+
+@keyframes badge {
+  0%,
+  10% {
+    opacity: 0;
+  }
+  18%,
+  78% {
+    opacity: 1;
+  }
+  88%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pipeline {
+  0%,
+  10% {
+    transform: scaleX(0);
+  }
+  35%,
+  78% {
+    transform: scaleX(1);
+  }
+  90%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes ring {
+  0%,
+  8% {
+    stroke-dashoffset: 364;
+  }
+  30%,
+  78% {
+    stroke-dashoffset: 55;
+  }
+  90%,
+  100% {
+    stroke-dashoffset: 364;
+  }
+}
+
+@keyframes barUp {
+  0%,
+  12% {
+    transform: scaleY(0);
+  }
+  28%,
+  78% {
+    transform: scaleY(1);
+  }
+  90%,
+  100% {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tick,
+  .badge,
+  .pipeline-fill,
+  .score-ring,
+  .bar-fill,
+  .pdca-spin,
+  .score-card,
+  .bars-card,
+  .pdca {
+    animation: none;
+  }
+  .tick {
+    stroke-dashoffset: 0;
+  }
+  .badge {
+    opacity: 1;
+  }
+  .pipeline-fill,
+  .bar-fill {
+    transform: scaleX(1) scaleY(1);
+  }
+  .score-ring {
+    stroke-dashoffset: 55;
+  }
+}

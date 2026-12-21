@@ -1,0 +1,24 @@
+linkWorkspacePackages: true
+packages:
+  - core
+  - dom-gui
+  - ce-gui
+  - ce-demo
+  - mobile-embed
+
+allowBuilds:
+  core-js: true
+
+catalog:
+  vue: ^3.5.41
+  vite: ^8.2.2
+  typescript: ~6.0.2
+  vue-tsc: ^3.3.11
+  '@vitejs/plugin-vue': ^6.0.8
+  naive-ui: ^2.45.3
+  vant: ^4.9.0
+  sql.js: ^1.14.2
+  vitest: ^5.0.0
+  vite-plugin-dts: ^5.1.0
+  '@microsoft/api-extractor': ^7.55.1
+  '@hufe921/canvas-editor': ^1.0.4

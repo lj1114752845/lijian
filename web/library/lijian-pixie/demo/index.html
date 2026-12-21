@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>lijian-pixie demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=ZCOOL+KuaiLe&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        font-family: Nunito, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        color: #2a2438;
+        background:
+          radial-gradient(1200px 700px at 12% 18%, rgba(255, 186, 214, 0.45), transparent 60%),
+          radial-gradient(900px 600px at 88% 12%, rgba(186, 220, 255, 0.4), transparent 55%),
+          linear-gradient(165deg, #f7f1f6 0%, #eef3f8 48%, #f4ebe7 100%);
+      }
+      main {
+        padding: 32px;
+        max-width: 520px;
+      }
+      h1 {
+        font-family: 'ZCOOL KuaiLe', Nunito, sans-serif;
+        font-weight: 400;
+        margin: 0 0 8px;
+      }
+      p {
+        color: #6b6280;
+        margin: 0 0 16px;
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      button {
+        border: 1px solid rgba(32, 49, 112, 0.35);
+        background: rgba(255, 255, 255, 0.9);
+        color: #203170;
+        border-radius: 8px;
+        padding: 8px 12px;
+        cursor: pointer;
+        font: inherit;
+      }
+      button:hover {
+        background: #fff;
+      }
+      #log {
+        font-size: 13px;
+        line-height: 1.5;
+        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(32, 49, 112, 0.2);
+        border-radius: 10px;
+        padding: 12px;
+        max-height: 240px;
+        overflow: auto;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>lijian-pixie</h1>
+      <p>宿主控气泡文案 · 默认 3 秒自动关 · 打开可播 notice</p>
+      <div class="bar">
+        <button type="button" id="open-default">打开气泡（默认 3s）</button>
+        <button type="button" id="open-5s">打开 5s + notice</button>
+        <button type="button" id="open-sticky">打开不自动关</button>
+        <button type="button" id="close">关闭气泡</button>
+        <button type="button" id="swap-pages">换一套文案</button>
+      </div>
+      <div id="log">事件日志…</div>
+    </main>
+    <div id="pixie-host"></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

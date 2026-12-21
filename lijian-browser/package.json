@@ -1,0 +1,52 @@
+{
+  "name": "lijian-browser",
+  "version": "1.0.0",
+  "description": "轻量 Electron 单页浏览器外壳",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "prebuild": "node -e \"require('node:fs').rmSync('release',{recursive:true,force:true})\"",
+    "build": "electron-builder --win dir --x64 && node scripts/package-unpacked.js",
+    "test": "node --check src/main.js && node --check src/window-model.js && node --check src/preload.js && node --check src/renderer/renderer.js && node --check scripts/package-unpacked.js && node -e \"const c=JSON.parse(require('node:fs').readFileSync('config.json','utf8')); if(!Array.isArray(c.shortcuts)||c.shortcuts.length<3||c.shortcuts.some(s=>!s.name||!s.url||!s.icon)) process.exit(1)\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@10.33.0",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^22.23.5",
+      "onFail": "download"
+    }
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.lijian.browser",
+    "productName": "lijian-browser",
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "config.json",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "src/renderer/assets/icon.ico",
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  }
+}

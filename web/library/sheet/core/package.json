@@ -1,0 +1,38 @@
+{
+  "name": "@sheet/core",
+  "version": "0.1.52",
+  "description": "医疗文书电子化配置平台核心库：元数据驱动表单引擎（无 UI 依赖）",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "registry": "https://packages.aliyun.com/63e900b2d9e63053c8f9d77a/npm/npm-registry/"
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "sql.js": "catalog:"
+  },
+  "devDependencies": {
+    "@microsoft/api-extractor": "catalog:",
+    "@types/node": "^24.13.3",
+    "@types/sql.js": "^1.4.11",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-dts": "catalog:",
+    "vitest": "catalog:"
+  }
+}

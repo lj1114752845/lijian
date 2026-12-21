@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>lijian-browser</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="browser-shell">
+      <!-- 页面内容是主进程挂上来的 BrowserView，画在窗口 DOM 之上；这里只有标题栏 / 标签栏 / 空态 / 错误态 -->
+      <header class="titlebar">
+        <div class="tab-strip" id="tab-strip" role="tablist" aria-label="标签页"></div>
+        <!-- 标签与右侧按钮之间的拖拽留白 -->
+        <div class="drag-spacer" aria-hidden="true"></div>
+        <button class="tab-list-button" id="tab-list-button" type="button" aria-label="所有标签页" aria-haspopup="menu" title="所有标签页">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div class="window-controls">
+          <button class="window-control" type="button" data-window-action="minimize" aria-label="最小化" title="最小化">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 12h12" />
+            </svg>
+          </button>
+          <button class="window-control" type="button" data-window-action="toggleMaximize" aria-label="最大化或还原" title="最大化或还原">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="1" />
+            </svg>
+          </button>
+          <button class="window-control window-close" type="button" data-window-action="close" aria-label="关闭窗口" title="关闭窗口">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m7 7 10 10M17 7 7 17" />
+            </svg>
+          </button>
+        </div>
+        <div class="loading-bar" id="loading-bar" hidden></div>
+      </header>
+
+      <section class="content-area" id="content-area">
+        <div class="error-state" id="error-state" hidden>
+          <h1>页面加载失败</h1>
+          <p id="error-message"></p>
+          <div class="error-actions">
+            <button id="retry-button" type="button">重试</button>
+            <button id="close-error-tab" type="button">关闭标签页</button>
+          </div>
+        </div>
+        <div class="empty-state" id="empty-state" hidden>
+          <h1>没有打开的标签页</h1>
+          <p>点击顶部的新建按钮打开主页。</p>
+          <button id="empty-new-tab" type="button">新建标签页</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

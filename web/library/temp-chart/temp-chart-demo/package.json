@@ -1,0 +1,22 @@
+{
+  "name": "@lijian/temp-chart-demo",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@lijian/temp-chart-core": "0.2.1",
+    "@lijian/temp-chart-gui": "0.2.1",
+    "naive-ui": "^2.45.3",
+    "vue": "^3.5.42"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.8",
+    "typescript": "~5.9.0",
+    "vite": "^8.3.0"
+  }
+}

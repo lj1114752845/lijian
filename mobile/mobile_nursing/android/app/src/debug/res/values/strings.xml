@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 测试包应用名：桌面图标名称带 dev，便于与正式包区分 -->
+    <string name="app_name">移动护理 dev</string>
+</resources>

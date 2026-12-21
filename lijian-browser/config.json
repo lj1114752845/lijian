@@ -1,0 +1,21 @@
+{
+  "homeUrl": "http://localhost/",
+  "maxTabs": 20,
+  "shortcuts": [
+    {
+      "name": "护理PC",
+      "url": "http://localhost/nursing/",
+      "icon": "shortcuts/shortcut-icons/nursing.ico"
+    },
+    {
+      "name": "质控PC",
+      "url": "http://localhost/nurqctl/",
+      "icon": "shortcuts/shortcut-icons/qc.ico"
+    },
+    {
+      "name": "大屏PC",
+      "url": "http://localhost/nurdash/",
+      "icon": "shortcuts/shortcut-icons/dash.ico"
+    }
+  ]
+}

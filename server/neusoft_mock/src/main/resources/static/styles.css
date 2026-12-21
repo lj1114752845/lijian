@@ -1,0 +1,367 @@
+/* Bootstrap 之上的联调台微调；扫码卡保持白底便于手机扫 */
+
+:root {
+  --scan-ink: #111;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 420px at 8% 0%, rgba(59, 130, 196, 0.18), transparent 55%),
+    var(--bs-body-bg);
+}
+
+.app-topbar {
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bs-body-bg) 88%, transparent);
+  z-index: 1030;
+}
+
+.patient-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 999px;
+  background: var(--bs-tertiary-bg);
+  font-size: 0.875rem;
+  max-width: 100%;
+}
+
+.patient-chip.has {
+  border-color: var(--bs-info);
+  background: color-mix(in srgb, var(--bs-info) 18%, var(--bs-tertiary-bg));
+}
+
+.meta-inline {
+  gap: 0.75rem !important;
+}
+
+.meta-inline code {
+  font-size: 0.8rem;
+}
+
+.step-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.step-rail a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  color: var(--bs-secondary-color);
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.875rem;
+}
+
+.step-rail a em {
+  font-style: normal;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: var(--bs-tertiary-bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.step-rail a.on {
+  color: #fff;
+  background: color-mix(in srgb, var(--bs-info) 35%, var(--bs-tertiary-bg));
+  border-color: var(--bs-info);
+}
+
+.step-rail a.on em {
+  background: var(--bs-info);
+  color: #fff;
+}
+
+.step-rail a.done em {
+  background: var(--bs-success);
+  color: #fff;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.65rem;
+}
+
+.cat-card {
+  text-align: left;
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--bs-border-color);
+  background: var(--bs-tertiary-bg);
+  color: inherit;
+  cursor: pointer;
+}
+
+.cat-card:hover:not(:disabled) {
+  border-color: var(--bs-info);
+}
+
+.cat-card strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.9rem;
+}
+
+.cat-card small {
+  display: block;
+  color: var(--bs-secondary-color);
+  line-height: 1.35;
+  font-size: 0.75rem;
+}
+
+.cat-card.in,
+.cat-card:disabled {
+  opacity: 0.55;
+}
+
+.cat-card.on {
+  border-color: var(--bs-info);
+  box-shadow: 0 0 0 1px var(--bs-info);
+}
+
+.table-wrap {
+  overflow: auto;
+  margin-bottom: 1rem;
+}
+
+.his-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+  font-family: var(--bs-font-monospace);
+}
+
+.his-table th,
+.his-table td {
+  border-bottom: 1px solid var(--bs-border-color);
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.his-table th {
+  color: var(--bs-secondary-color);
+  font-weight: 600;
+}
+
+.his-table h2,
+.his-table-title {
+  font-size: 0.95rem;
+  margin: 0 0 0.5rem;
+}
+
+.his-table h2 small {
+  color: var(--bs-secondary-color);
+  font-weight: 400;
+}
+
+.his-table tr.selected td {
+  background: color-mix(in srgb, var(--bs-info) 18%, transparent);
+}
+
+.his-table tr.child td:first-child {
+  padding-left: 1.5rem;
+  color: var(--bs-secondary-color);
+}
+
+.his-table tr.combo-head td {
+  background: color-mix(in srgb, var(--bs-info) 10%, transparent);
+  vertical-align: middle;
+}
+
+.his-table tr.combo-member td:first-child {
+  padding-left: 1.75rem;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  white-space: normal;
+  min-width: 200px;
+}
+
+.row-actions .btn {
+  --bs-btn-padding-y: 0.15rem;
+  --bs-btn-padding-x: 0.45rem;
+  --bs-btn-font-size: 0.75rem;
+}
+
+.io-list {
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.5rem;
+}
+
+.io-list .list-group-item {
+  cursor: pointer;
+  background: transparent;
+}
+
+.io-list .list-group-item:hover {
+  background: var(--bs-tertiary-bg);
+}
+
+.ok { color: var(--bs-success); }
+.fail { color: var(--bs-danger); }
+
+.out-pre {
+  max-height: 420px;
+  overflow: auto;
+  font-size: 0.75rem;
+  background: var(--bs-tertiary-bg);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--bs-border-color);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.btns {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.5rem;
+}
+
+.btns .btn {
+  display: grid;
+  gap: 0.1rem;
+  text-align: left;
+}
+
+.btns .btn small {
+  color: var(--bs-secondary-color);
+  font-size: 0.7rem;
+}
+
+.btns .btn.big {
+  grid-column: 1 / -1;
+}
+
+.scan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.scan-card {
+  background: #fff;
+  color: #111;
+  border-radius: 0.65rem;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.scan-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: #1a2332;
+}
+
+.scan-card .qr {
+  display: flex;
+  justify-content: center;
+}
+
+.scan-card .qr svg {
+  width: 148px;
+  height: 148px;
+}
+
+.scan-card .bars {
+  overflow: hidden;
+}
+
+.scan-card .bars svg {
+  width: 100%;
+  height: 56px;
+}
+
+.scan-card code {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  word-break: break-all;
+  color: #243044;
+}
+
+.scan-card small {
+  display: block;
+  margin-top: 0.25rem;
+  color: #5b6b7c;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.row-barcode {
+  min-width: 200px;
+  max-width: 280px;
+  background: #fff;
+  border-radius: 0.4rem;
+  padding: 0.35rem 0.5rem;
+}
+
+.row-barcode-codes {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.row-barcode .qr {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.row-barcode .qr svg,
+.row-barcode .qr img {
+  width: 72px;
+  height: 72px;
+  display: block;
+}
+
+.row-barcode .bars {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.row-barcode .bars svg {
+  width: 100%;
+  height: 44px;
+  display: block;
+}
+
+.row-barcode code {
+  display: block;
+  text-align: center;
+  font-size: 0.7rem;
+  color: #243044;
+  word-break: break-all;
+  margin-top: 0.25rem;
+}
+
+#live-toast.toast-ok {
+  background: var(--bs-success);
+  color: #fff;
+}
+
+#live-toast.toast-err {
+  background: var(--bs-danger);
+  color: #fff;
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 与 Flutter SplashPage 顶色一致，避免进程启动到首帧之间闪白 -->
+    <color name="splash_background">#E8F6FC</color>
+</resources>

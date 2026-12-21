@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  控制台 + 错误滚动文件 + 护理规则失败独立日志。
+  ERROR → logs/nursing-error.log；规则失败 → logs/nursing-care-rule-fail.log。
+  轮转：按天+单文件 100MB 滚动，保留 30 天；总容量上限 error 1GB / 规则失败 500MB，启动清理过期。
+  目录由 logging.file.path 配置（默认 logs，相对进程工作目录）。
+  级别外置：root 由 logging.level.root 注入；各包级别用 application.properties 的 logging.level.* 调（无需改本文件）。
+-->
+<configuration>
+	<include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+	<springProperty scope="context" name="LOG_PATH" source="logging.file.path" defaultValue="logs"/>
+
+	<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>${CONSOLE_LOG_PATTERN}</pattern>
+			<charset>UTF-8</charset>
+		</encoder>
+	</appender>
+
+	<appender name="FILE_ERROR" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>${LOG_PATH}/nursing-error.log</file>
+		<filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+			<level>ERROR</level>
+		</filter>
+		<encoder>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n</pattern>
+			<charset>UTF-8</charset>
+		</encoder>
+		<rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+			<fileNamePattern>${LOG_PATH}/nursing-error.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+			<maxFileSize>100MB</maxFileSize>
+			<maxHistory>30</maxHistory>
+			<totalSizeCap>1GB</totalSizeCap>
+			<cleanHistoryOnStart>true</cleanHistoryOnStart>
+		</rollingPolicy>
+	</appender>
+
+	<appender name="FILE_CARE_RULE_FAIL" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>${LOG_PATH}/nursing-care-rule-fail.log</file>
+		<encoder>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level - %msg%n</pattern>
+			<charset>UTF-8</charset>
+		</encoder>
+		<rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+			<fileNamePattern>${LOG_PATH}/nursing-care-rule-fail.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+			<maxFileSize>100MB</maxFileSize>
+			<maxHistory>30</maxHistory>
+			<totalSizeCap>500MB</totalSizeCap>
+			<cleanHistoryOnStart>true</cleanHistoryOnStart>
+		</rollingPolicy>
+	</appender>
+
+	<!-- https 打到纯 http 端口时的握手乱码行，INFO 吓人且无业务意义 -->
+	<logger name="org.apache.coyote.http11.Http11Processor" level="WARN"/>
+
+	<!-- 规则引擎失败：只进独立文件，不进 root（避免刷屏控制台/error 混杂） -->
+	<logger name="care.rule.fail" level="WARN" additivity="false">
+		<appender-ref ref="FILE_CARE_RULE_FAIL"/>
+	</logger>
+
+	<!-- root 级别由 application.properties 的 logging.level.root 注入（默认 WARN，压框架噪音），无需改本文件 -->
+	<springProperty scope="context" name="ROOT_LOG_LEVEL" source="logging.level.root" defaultValue="WARN"/>
+	<root level="${ROOT_LOG_LEVEL}">
+		<appender-ref ref="CONSOLE"/>
+		<appender-ref ref="FILE_ERROR"/>
+	</root>
+</configuration>

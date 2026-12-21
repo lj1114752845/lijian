@@ -1,0 +1,61 @@
+import 'package:flutter/material.dart';
+import 'package:mob_nur_qc/core/theme/skins.dart';
+import 'package:tdesign_flutter/tdesign_flutter.dart';
+
+/// 将业务皮肤映射为 TDesign 1.0 Token（品牌/页面/文字/边框/语义色/字号阶梯）。
+TThemeData buildTdThemeData(AppSkin skin) {
+  return TThemeData.defaultData().copyWith(
+    name: 'lijian',
+    fontMap: {
+      'fontHeadlineLarge': Font(size: 20, lineHeight: 28, fontWeight: FontWeight.w600),
+      'fontHeadlineMedium': Font(size: 18, lineHeight: 24, fontWeight: FontWeight.w600),
+      'fontHeadlineSmall': Font(size: 16, lineHeight: 22, fontWeight: FontWeight.w600),
+      'fontTitleLarge': Font(size: 18, lineHeight: 24, fontWeight: FontWeight.w600),
+      'fontTitleMedium': Font(size: 16, lineHeight: 22, fontWeight: FontWeight.w600),
+      'fontTitleSmall': Font(size: 14, lineHeight: 20, fontWeight: FontWeight.w600),
+      'fontBodyLarge': Font(size: 15, lineHeight: 22, fontWeight: FontWeight.w400),
+      'fontBodyMedium': Font(size: 14, lineHeight: 22, fontWeight: FontWeight.w400),
+      'fontBodySmall': Font(size: 13, lineHeight: 20, fontWeight: FontWeight.w400),
+      'fontBodyExtraSmall': Font(size: 12, lineHeight: 18, fontWeight: FontWeight.w400),
+      'fontMarkLarge': Font(size: 16, lineHeight: 24, fontWeight: FontWeight.w600),
+      'fontMarkMedium': Font(size: 14, lineHeight: 22, fontWeight: FontWeight.w600),
+      'fontMarkSmall': Font(size: 12, lineHeight: 18, fontWeight: FontWeight.w500),
+    },
+    colorMap: {
+      'brandColor1': Color(skin.actionBg),
+      'brandColor2': Color(skin.actionBg),
+      'brandColor3': Color(skin.primaryHover),
+      'brandColor4': Color(skin.primaryHover),
+      'brandColor5': Color(skin.primary),
+      'brandColor6': Color(skin.primaryHover),
+      'brandColor7': Color(skin.primary),
+      'brandColor8': Color(skin.primaryPressed),
+      'brandColor9': Color(skin.primaryPressed),
+      'brandColor10': Color(skin.primaryPressed),
+      'brandColor': Color(skin.primary),
+      'brandColorActive': Color(skin.primaryPressed),
+      'brandColorLight': Color(skin.actionBg),
+      'bgColorPage': Color(skin.page),
+      'bgColorContainer': Color(skin.surface),
+      'bgColorContainerSelect': Color(skin.surface),
+      'bgColorSecondaryContainer': Color(skin.actionBg),
+      'componentBorder': Color(skin.border),
+      'componentStroke': Color(skin.border),
+      'textColorPrimary': Color(skin.text),
+      'textColorSecondary': Color(skin.textSecondary),
+      'textColorPlaceholder': Color(skin.textMuted),
+      'fontGyColor1': Color(skin.text),
+      'fontGyColor2': Color(skin.textSecondary),
+      'fontGyColor3': Color(skin.textMuted),
+      'fontGyColor4': Color(skin.textMuted),
+      'grayColor1': Color(skin.actionBg),
+      'grayColor2': Color(skin.page),
+      'grayColor3': Color(skin.border),
+      'grayColor4': Color(skin.border),
+      'successColor': Color(skin.success),
+      'warningColor': Color(skin.warning),
+      'errorColor': Color(skin.error),
+      'infoColor': Color(skin.info),
+    },
+  );
+}

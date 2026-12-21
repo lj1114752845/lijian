@@ -1,0 +1,283 @@
+.hero {
+  width: min(620px, 54vw);
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bed {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bed.b1 {
+  animation: place 10s ease-in-out infinite;
+}
+.bed.b2 {
+  animation: place 10s ease-in-out infinite 0.35s;
+}
+.bed.b3 {
+  animation: place 10s ease-in-out infinite 0.7s;
+}
+.bed.b4 {
+  animation: place 10s ease-in-out infinite 1.05s;
+}
+.bed.b5 {
+  animation: place 10s ease-in-out infinite 1.4s;
+}
+.bed.b6 {
+  animation: dashPulse 10s ease-in-out infinite 1.8s;
+}
+
+.cursor {
+  opacity: 0;
+  animation: drag 10s ease-in-out infinite;
+}
+
+.save-bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0.2);
+  opacity: 0.55;
+  animation: savePulse 10s ease-in-out infinite;
+}
+
+.cfg {
+  opacity: 0;
+}
+.cfg.c1 {
+  animation: appear 10s ease-in-out infinite 2.2s;
+}
+.cfg.c2 {
+  animation: appear 10s ease-in-out infinite 2.7s;
+}
+.cfg.c3 {
+  animation: appear 10s ease-in-out infinite 3.2s;
+}
+
+.slider-fill {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0.2);
+  animation: slideFill 10s ease-in-out infinite 3.2s;
+}
+
+.slider-thumb {
+  animation: slideThumb 10s ease-in-out infinite 3.2s;
+}
+
+.mod {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mod.m1 {
+  animation: pop 10s ease-in-out infinite 4s;
+}
+.mod.m2 {
+  animation: pop 10s ease-in-out infinite 4.35s;
+}
+.mod.m3 {
+  animation: pop 10s ease-in-out infinite 4.7s;
+}
+
+.gear-spin {
+  transform-origin: 0 0;
+  animation: spin 12s linear infinite;
+}
+
+.side {
+  animation: floaty 6.5s ease-in-out infinite;
+}
+
+@keyframes place {
+  0%,
+  6% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+  }
+  14%,
+  78% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
+@keyframes dashPulse {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  30%,
+  70% {
+    opacity: 0.7;
+  }
+  82%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes drag {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-70px, -80px);
+  }
+  36% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  48% {
+    opacity: 0.35;
+    transform: translate(8px, 12px);
+  }
+  58%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes savePulse {
+  0%,
+  40% {
+    transform: scaleX(0.22);
+    opacity: 0.4;
+  }
+  55%,
+  72% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  86%,
+  100% {
+    transform: scaleX(0.22);
+    opacity: 0.4;
+  }
+}
+
+@keyframes appear {
+  0%,
+  10% {
+    opacity: 0;
+  }
+  20%,
+  78% {
+    opacity: 1;
+  }
+  88%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes slideFill {
+  0%,
+  12% {
+    transform: scaleX(0.22);
+  }
+  35%,
+  72% {
+    transform: scaleX(0.72);
+  }
+  88%,
+  100% {
+    transform: scaleX(0.22);
+  }
+}
+
+@keyframes slideThumb {
+  0%,
+  12% {
+    transform: translateX(0);
+  }
+  35%,
+  72% {
+    transform: translateX(68px);
+  }
+  88%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pop {
+  0%,
+  8% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  18%,
+  76% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bed,
+  .cursor,
+  .save-bar,
+  .cfg,
+  .slider-fill,
+  .slider-thumb,
+  .mod,
+  .gear-spin,
+  .side {
+    animation: none;
+  }
+  .bed,
+  .cfg,
+  .mod {
+    opacity: 1;
+    transform: none;
+  }
+  .bed.b6 {
+    opacity: 0.55;
+  }
+  .cursor {
+    opacity: 0;
+  }
+  .save-bar {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  .slider-fill {
+    transform: scaleX(0.72);
+  }
+  .slider-thumb {
+    transform: translateX(68px);
+  }
+}

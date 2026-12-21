@@ -1,0 +1,28 @@
+{
+  "name": "@sheet/mobile-embed",
+  "private": true,
+  "version": "0.1.0",
+  "description": "移动端文书嵌入页：流式 MobileSheetForm，打包进 App WebView",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "vue-tsc -b --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@sheet/core": "0.1.52",
+    "vant": "catalog:",
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "@vitejs/plugin-legacy": "^7.2.1",
+    "@vitejs/plugin-vue": "catalog:",
+    "@vue/tsconfig": "^0.9.1",
+    "terser": "^5.44.0",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}
