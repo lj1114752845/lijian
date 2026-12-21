@@ -320,6 +320,6 @@ curl.exe -L -o "$dir\tokens.txt" "$base/tokens.txt"
 
 ## 开源协议与声明
 
-- 本项目基于 [Apache License 2.0](LICENSE) 开源（Copyright 2026 LiJian）。
+- 本项目基于 [MIT License](LICENSE) 开源（Copyright 2026 LiJian）。
 - 仓库内患者、职工、医嘱、文书、质控等全部数据均为**模拟假数据**（由 `server/neusoft_mock` 模拟推送或种子生成），仅用于学习、演示、开发联调，不作为医疗器械或临床使用依据。
 - 欢迎提交 Issue / PR 反馈问题或改进；改动前建议先读 [AGENTS.md](AGENTS.md)、`.rule/` 与对应子项目 README。
