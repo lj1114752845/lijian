@@ -10,6 +10,8 @@
 - 文书通过 WebView 加载 `assets/sheet_embed`（`@sheet/mobile-embed`），注入病人 `$Param`
 - 语音录入（`mobile/packages/nursing_voice`），后端 `/api/asr/transcribe` 抽字段后人工确认
 
+> 语音录入需要后端配置 SenseVoice 模型（模型不随仓库分发），下载与配置方式见根 [README](../../README.md)「语音录入与模型下载」。
+
 ## 开发
 
 前置：Flutter SDK（Dart `^3.12.0`）、Android 设备或模拟器；后端 `nursing-server` 已启动。

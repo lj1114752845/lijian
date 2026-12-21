@@ -62,7 +62,7 @@ class AsrConfig {
   tokens.txt
 ```
 
-从 hf-mirror 下载（国内可用）：
+从 hf-mirror 下载（国内可用；模型不随仓库分发）：
 
 ```powershell
 $base = "https://hf-mirror.com/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main"
@@ -70,7 +70,9 @@ curl.exe -L -o model.int8.onnx "$base/model.int8.onnx"
 curl.exe -L -o tokens.txt      "$base/tokens.txt"
 ```
 
-部署时把模型目录随应用放，路径由宿主配置（建议环境变量如 `LIJIAN_ASR_MODEL_DIR`）。
+护理后端（`server/nursing-server`）默认读取 `model/sense-voice/`，可直接下载到该目录；完整说明见根 [README](../../README.md)「语音录入与模型下载」。
+
+部署时把模型目录随应用放，路径由宿主配置（建议环境变量如 `LIJIAN_ASR_MODEL_DIR`；护理后端使用 `NURSING_ASR_MODEL_DIR` / `nursing.asr.model-dir`）。
 
 ## 快速使用
 

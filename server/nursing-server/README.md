@@ -74,7 +74,7 @@ cd server/nursing-server
 | `nursing.asr.max-fields` | 50 | 单次 key 数量上限 |
 | `nursing.asr.queue-timeout-ms` | 30000 | 引擎排队超时，超时返回 429 |
 
-模型准备见 [lijian-asr README](../lijian-asr/README.md)。本地开发把模型放到 `model/sense-voice/`（模型不入库；`bootRun` 检测到 `model.int8.onnx` 会自动设置 `NURSING_ASR_MODEL_DIR`）；IDE 运行或生产部署用环境变量 / 外置配置指定绝对路径。
+模型**不随仓库分发**，需自行下载 SenseVoice-Small 模型（约 230MB）；下载命令与放置位置见根 [README](../../README.md)「语音录入与模型下载」及 [lijian-asr README](../lijian-asr/README.md)。本地开发把模型放到 `model/sense-voice/`（模型不入库；`bootRun` 检测到 `model.int8.onnx` 会自动设置 `NURSING_ASR_MODEL_DIR`）；IDE 运行或生产部署用环境变量 `NURSING_ASR_MODEL_DIR` / 外置配置指定绝对路径。
 
 ### 接口
 

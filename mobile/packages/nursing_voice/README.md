@@ -9,6 +9,8 @@
 - `VoiceRecorder`：录音与时长控制；`VoiceTranscriber`：把 WAV 音频与字段描述提交给宿主提供的转写实现（护理 App 对接后端 `POST /api/asr/transcribe`）
 - 识别结果只作草稿，需人工确认后回填，不直接落库
 
+> 后端语音接口需要 SenseVoice 模型；模型不随仓库分发，下载与配置方式见根 [README](../../../README.md)「语音录入与模型下载」。
+
 ## 目录
 
 | 路径 | 内容 |

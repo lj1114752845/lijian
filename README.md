@@ -250,7 +250,7 @@ surgery-schema-mysql.sql
 
 ## 快速开始（本地联调）
 
-前置：JDK 25+、Node.js / pnpm、MySQL 或 OceanBase；移动端另需 Flutter 环境，ASR 另需外置模型（见 [lijian-asr/README.md](server/lijian-asr/README.md)）。
+前置：JDK 25+、Node.js / pnpm、MySQL 或 OceanBase；移动端另需 Flutter 环境，ASR 另需外置模型（见下方「语音录入与模型下载」）。
 
 > **自行运行前需先解决 npm 引用问题**：前端宿主依赖 `@sheet/*`、`@lijian/*`（源码在 `web/library/*`）。若 `pnpm install` 无法解析这些包，可在对应库目录按各库 README 构建并发布到自己的 npm registry 后，将宿主 `package.json` 指向该版本。
 
@@ -277,6 +277,25 @@ cd web/nursys-plat;       pnpm install; pnpm dev     # :5176
 cd mobile/mobile_nursing; flutter pub get; flutter run
 cd mobile/mob_nur_qc;     flutter pub get; flutter run
 ```
+
+## 语音录入与模型下载
+
+语音录入（ASR）依赖外置的 **SenseVoice-Small** 模型（`model.int8.onnx` + `tokens.txt`，合计约 230MB）。模型文件**不随仓库分发**（体积超过 GitHub 单文件限制），需要体验语音录入时请按下面方式下载并放置：
+
+```powershell
+# 在仓库根执行：下载到 nursing-server 默认模型目录
+$dir = "server\nursing-server\model\sense-voice"
+New-Item -ItemType Directory -Force $dir | Out-Null
+$base = "https://hf-mirror.com/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main"
+curl.exe -L -o "$dir\model.int8.onnx" "$base/model.int8.onnx"
+curl.exe -L -o "$dir\tokens.txt" "$base/tokens.txt"
+```
+
+- 本地 `bootRun` 检测到 `server/nursing-server/model/sense-voice/model.int8.onnx` 会自动设置 `NURSING_ASR_MODEL_DIR`；IDE 运行或生产部署请用环境变量 `NURSING_ASR_MODEL_DIR` 或外置配置 `nursing.asr.model-dir` 指定模型目录绝对路径。
+- 未配置模型（`nursing.asr.model-dir` 为空）时，语音接口 `POST /api/asr/transcribe` 不可用，但后端其余功能正常启动；配置非空但模型文件缺失会启动失败。
+- JDK 25 加载原生库需加 `--enable-native-access=ALL-UNNAMED`（`bootRun` / 单测已配置；生产 `java -jar` 需自行加上）。
+- 移动端护理 / 质控 App 的语音录入同样调用后端 `/api/asr/transcribe`，需先完成后端模型配置。
+- 模型目录结构、来源与许可说明见 [server/lijian-asr/README.md](server/lijian-asr/README.md)；后端 ASR 接口参数见 [server/nursing-server/README.md](server/nursing-server/README.md)。
 
 ## 文档地图
 
