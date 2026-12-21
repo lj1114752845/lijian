@@ -39,7 +39,7 @@ pnpm build     # electron-builder 打包（Windows x64，目录形式）+ 生成
 }
 ```
 
-默认指向本机 `localhost`（配合 [部署文档](../doc/实施与AI/部署/部署文档.md) 的 Caddy 静态目录 `/nursing/`、`/nurqctl/`、`/nurdash/`）；按实际服务器地址修改即可。
+默认指向本机 `localhost`（可配合静态服务的 `/nursing/`、`/nurqctl/`、`/nurdash/` 目录）；按实际服务器地址修改即可。
 
 ## 结构
 
@@ -56,4 +56,3 @@ pnpm build     # electron-builder 打包（Windows x64，目录形式）+ 生成
 ## 文档
 
 - 各 Web 端说明：[web/nursing](../web/nursing/README.md) · [web/nurqctl](../web/nurqctl/README.md) · [web/nur_dash](../web/nur_dash/README.md)
-- 部署与静态目录：[部署文档](../doc/实施与AI/部署/部署文档.md)

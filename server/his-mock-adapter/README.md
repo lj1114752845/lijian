@@ -24,4 +24,4 @@ cd server/his-mock-adapter
 5. 真实出站失败时护理整链回滚，零业务事件、零推进、零最终文书归档；只允许操作人重提原 action 并复用原幂等号，不提供独立重试入口或自动重试。
 6. 新厂家按同样方式在 `server/` 下新建独立工程（例 `server/his-acme-adapter`），`includeBuild("../his-api")` 并使用 `com.ljq:his-api` 坐标；护理主工程再增加对应的 `includeBuild` 与 `hisAdapterRuntime` 依赖。
 7. 业务与字段：[17-HIS-对接.md](../../doc/实施与AI/AI产品知识库/17-HIS-对接.md) · [20-端到端与自动化测试剧本.md](../../doc/实施与AI/AI产品知识库/20-端到端与自动化测试剧本.md)。
-8. 现场部署：[部署文档.md](../../doc/实施与AI/部署/部署文档.md)。
+

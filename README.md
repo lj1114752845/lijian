@@ -75,7 +75,7 @@
 | 路径 | 说明 |
 |------|------|
 | `.rule/` | 项目硬约束与开发规范（API 前缀、禁兼容、前端构建基线、设计规范等），权威入口见 [AGENTS.md](AGENTS.md) |
-| `doc/` | 产品知识库、部署文档、测试剧本、数据库字典等，见下方「文档地图」 |
+| `doc/` | 产品知识库、测试剧本、数据库字典等，见下方「文档地图」 |
 | `打包规则.md` | 打包 8 项产物（后端、mock、两 App、四个 Web 目录）到 `out_file/` 的规则 |
 | `output/` | 本地测试/调试产物目录（git 忽略） |
 
@@ -158,7 +158,7 @@ spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 spring.datasource.hikari.connection-init-sql=SET time_zone = '+08:00'
 ```
 
-仓库内为本地开发占位配置（`127.0.0.1:3306` / `root` / 空密码），请按本机环境修改；生产请按 [部署文档](doc/实施与AI/部署/部署文档.md) 第 3 节使用外置 `application-mysql.properties` 配置地址、库名和账号密码。
+仓库内为本地开发占位配置（`127.0.0.1:3306` / `root` / 空密码），请按本机环境修改；生产部署请使用外置 `application-mysql.properties` 覆盖 JDBC 地址、库名和账号密码（勿提交到仓库）。
 
 #### 3. 执行建表 / 重建数据库
 
@@ -230,7 +230,7 @@ surgery-schema-mysql.sql
   1. `cd server/nursing-server && .\gradlew.bat bootRun`（`:8080`）
   2. `cd server/neusoft_mock && .\gradlew.bat bootRun`（`:8081`，操作台打开模拟推送）
   3. 模拟器把 JSON 推到 `http://127.0.0.1:8080/api/integration/his/events`（需适配器 `his-mock-adapter`；本地 `bootRun` 会自动带上，服务器部署时把 adapter jar 放到 `nursing-server` 同级的 `his-lib/`）
-- 手动测试 HIS 推送流程见 [04-HIS模拟推送全流程.md](doc/测试/04-HIS模拟推送全流程.md)；生产部署说明见 [部署文档.md](doc/实施与AI/部署/部署文档.md)。
+- 手动测试 HIS 推送流程见 [04-HIS模拟推送全流程.md](doc/测试/04-HIS模拟推送全流程.md)。
 
 ### 默认账号与演示数据
 
@@ -303,7 +303,6 @@ curl.exe -L -o "$dir\tokens.txt" "$base/tokens.txt"
 |------|------|
 | 文档总索引 | [AI产品知识库/00-导航.md](doc/实施与AI/AI产品知识库/00-导航.md) |
 | **AI 产品知识库**（流程 / 配置 / 可测） | [00-导航](doc/实施与AI/AI产品知识库/00-导航.md) · [床旁执行](doc/实施与AI/AI产品知识库/13-床旁执行.md) · [HIS 对接](doc/实施与AI/AI产品知识库/17-HIS-对接.md) · [测试剧本](doc/实施与AI/AI产品知识库/20-端到端与自动化测试剧本.md) |
-| 部署文档 | [部署/部署文档.md](doc/实施与AI/部署/部署文档.md) |
 | 数据库与配置 | [01-配置规范.md](doc/实施与AI/AI产品知识库/01-配置规范.md) · [19-配置方案手册.md](doc/实施与AI/AI产品知识库/19-配置方案手册.md) · [库表浏览器](doc/实施与AI/database/) |
 | 测试指导与覆盖矩阵 | [测试/README.md](doc/测试/README.md) · [冒烟](doc/测试/01-冒烟清单.md) · [主链](doc/测试/02-主链剧本.md) · [矩阵](doc/测试/03-覆盖矩阵.md) |
 | HIS Adapter 开发 | [护理出入站-Adapter开发指南.md](doc/护理出入站-Adapter开发指南.md) |

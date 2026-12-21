@@ -7,7 +7,7 @@
 - HIS 厂家实现通过外置 `his-lib/` 加载（生产用 `PropertiesLauncher` 的 `loader.path=his-lib/`）；本地 `bootRun` 自动带上 `server/his-mock-adapter`。
 - 可选语音转写：`server/lijian-asr` + 外置 SenseVoice 模型（未配置时服务照常启动）。
 
-**库名约定**：同一实例下本地开发用 `nursing_dev`，服务器 / 测试发布用 `nursing`（外置 `application-mysql.properties` 改 JDBC URL 库名）。默认连接配置为本地占位值，按本机修改；说明见 [部署文档](../../doc/实施与AI/部署/部署文档.md) §3。
+**库名约定**：同一实例下本地开发用 `nursing_dev`，服务器 / 测试发布用 `nursing`（外置 `application-mysql.properties` 改 JDBC URL 库名）。默认连接配置为本地占位值，按本机修改；生产部署请使用外置 `application-mysql.properties` 覆盖 JDBC 地址、库名与账号口令。
 
 ## 模块结构
 
@@ -109,7 +109,6 @@ JDK 25 加载原生库必须加 `--enable-native-access=ALL-UNNAMED`：`bootRun`
 | [13-床旁执行](../../doc/实施与AI/AI产品知识库/13-床旁执行.md) | 床旁作业边界 / 扫码步骤 / 端入口 |
 | [17-HIS-对接](../../doc/实施与AI/AI产品知识库/17-HIS-对接.md) | HIS 标准出入站与 adapter 口径 |
 | [护理出入站-Adapter 开发指南](../../doc/护理出入站-Adapter开发指南.md) | 新厂家 adapter 接入步骤 |
-| [部署/](../../doc/实施与AI/部署/) | 应用机 / OceanBase / 运维备忘 |
 | [database/](../../doc/实施与AI/database/) | 表结构浏览器（`node doc/实施与AI/database/gen-data.js` 生成数据） |
 | [restore/](restore/) | 平台基线 SQL（布局 / 护理计划 / 交班 / 数据维护 / 文书 / 流程步骤） |
 | [his-api/](../his-api/) | HIS 标准出入站契约库（厂家 adapter 依赖） |
