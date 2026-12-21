@@ -16,6 +16,22 @@
 - **技术栈**：Kotlin + Spring Boot + JDBC + MySQL/OceanBase；Vue 3 + Vite + Naive UI；Flutter + Riverpod + TDesign。
 - **从哪里开始**：先读下方「项目总览」→ 按「数据库与数据初始化」「快速开始」跑起来 → 用默认账号登录体验（见「默认账号与演示数据」）。
 
+## 界面截图
+
+护理 PC 端（`web/nursing`）界面预览（演示数据）：
+
+### 床位卡
+
+![床位卡](docs/images/screenshots/nursing-bed-board.png)
+
+### 文书评估
+
+![文书评估](docs/images/screenshots/nursing-assessment.png)
+
+### 体温单
+
+![体温单](docs/images/screenshots/nursing-vital-chart.png)
+
 ## 项目总览
 
 ### 定位分类
